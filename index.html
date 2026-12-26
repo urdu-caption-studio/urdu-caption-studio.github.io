@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Urdu Caption Studio by Yaseen Jasra (TECH ROVIX) — free AI Urdu captions software for PC and Android, plus a full software download library with categories: Android Apps, PC Software, Video Editing, Photo Editing, AI Tools, Games, Windows ISO official links, Office and more.">
+<link rel="icon" href="data:,">
+<title>Urdu Caption Studio — Free Software Download | TECH ROVIX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --bg2:#0f1114; --panel:#16181d; --panel2:#1d2026; --panel3:#23262e;
+  --line:#292d35; --line2:#343945;
+  --text:#f5f7f6; --muted:#a8aeb8; --faint:#7d848f;
+  --mint:#2ee6a8; --mint2:#4beebb; --mint-dark:#0b2b20; --on-mint:#05241a;
+  --red:#e63946; --navy:#16283f; --amber:#f4b740; --blue:#5aa9ff; --violet:#b18cff;
+  --radius:18px; --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+button,a.btn,summary,input{min-height:44px}
+::selection{background:var(--mint);color:var(--on-mint)}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(10,11,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.logo{width:44px;height:44px;flex:0 0 44px;filter:drop-shadow(0 6px 14px rgba(230,57,70,.25))}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:10px;transition:color .15s,background .15s}
+.nav a:hover{color:var(--text);background:var(--panel2)}
+.nav a.nav-cta{background:var(--mint);color:var(--on-mint);font-weight:800;margin-left:8px;padding:10px 18px;border-radius:12px}
+.nav a.nav-cta:hover{background:var(--mint2);color:var(--on-mint)}
+@media(max-width:760px){.nav a.hide-m{display:none}.brand{font-size:.9rem;white-space:nowrap}.brand small{display:none}.logo{width:36px;height:36px;flex-basis:36px}.topbar-in{gap:8px}.nav a{padding:10px 8px;font-size:.85rem}.nav a.nav-cta{margin-left:2px;padding:10px 14px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:72px 0 60px;overflow:hidden;background:
+  radial-gradient(820px 420px at 88% -120px,rgba(46,230,168,.10),transparent 65%),
+  radial-gradient(640px 360px at -12% 10%,rgba(230,57,70,.08),transparent 60%),
+  radial-gradient(560px 300px at 55% 115%,rgba(90,169,255,.06),transparent 65%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(900px 520px at 50% 0,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(900px 520px at 50% 0,#000 30%,transparent 75%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:48px 0 48px}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint-dark);color:var(--mint);font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px;border:1px solid rgba(46,230,168,.35)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,168,.45)}50%{box-shadow:0 0 0 6px rgba(46,230,168,0)}}
+h1{font-size:clamp(2.35rem,5.6vw,3.85rem);line-height:1.07;letter-spacing:-.032em;margin:22px 0 16px;font-weight:800}
+h1 .accent{color:var(--mint)}
+.tagline{font-size:clamp(1.02rem,2vw,1.18rem);color:var(--muted);margin:0 0 10px;max-width:35rem}
+.tagline strong{color:var(--text)}
+.roman{color:var(--muted);margin:0 0 30px}
+.roman b{color:var(--mint)}
+.downloads{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;border-radius:14px;padding:14px 20px;font-size:1rem;border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s;cursor:pointer;font-family:inherit;text-align:left}
+.btn svg{flex:0 0 auto}
+.btn small{display:block;font-weight:600;font-size:.78rem;opacity:.85}
+.btn-pc{background:var(--mint);color:var(--on-mint);box-shadow:0 12px 30px rgba(46,230,168,.22)}
+.btn-pc:hover{background:var(--mint2)}
+.btn-android{background:var(--panel2);color:var(--text);border-color:var(--line2)}
+.btn-android:hover{background:var(--panel3);border-color:#424958}
+.btn:active{transform:translateY(1px)}
+.free-note{margin-top:18px;color:var(--muted);font-size:.92rem;display:flex;align-items:flex-start;gap:8px}
+.free-note svg{color:var(--mint);flex:0 0 auto;margin-top:3px}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:600}
+.hero-points span{display:inline-flex;align-items:center;gap:7px}
+.hero-points svg{color:var(--mint)}
+
+/* ---------- editor mock ---------- */
+.mock-wrap{position:relative}
+.mock-glow{position:absolute;inset:8% 4% -4%;background:radial-gradient(closest-side,rgba(46,230,168,.16),transparent);filter:blur(30px);pointer-events:none}
+.mock{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.mock-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.mock-head .d{width:11px;height:11px;border-radius:50%}
+.mock-head .title{margin-left:8px;color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-head .export{margin-left:auto;background:var(--mint);color:var(--on-mint);font-size:.78rem;font-weight:800;padding:6px 14px;border-radius:9px;white-space:nowrap}
+.mock-body{display:grid;grid-template-columns:52px 1fr 148px;min-height:348px}
+@media(max-width:560px){.mock-body{grid-template-columns:44px 1fr}.mock-side{display:none}}
+.rail{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:20px;padding:18px 0;color:#7c838d;background:var(--bg2)}
+.rail .on{color:var(--mint)}
+.mock-main{padding:18px;min-width:0}
+.mock-main h3{margin:0 0 2px;font-size:1rem}
+.mock-main .sub2{margin:0 0 14px;color:var(--muted);font-size:.83rem}
+.cap-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:var(--bg2);transition:border-color .2s}
+.cap-row.active{border-color:rgba(46,230,168,.55);background:#101a16}
+.cap-row .num{color:var(--faint);font-size:.78rem;font-weight:800;min-width:14px;text-align:center}
+.cap-row .txt{font-family:"Noto Nastaliq Urdu",serif;font-size:1rem;line-height:2.05;text-align:right;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap-row .txt mark{background:var(--mint);color:var(--on-mint);border-radius:6px;padding:0 7px}
+.cap-row .txt.roman-txt{font-family:inherit;font-size:.9rem;text-align:left;line-height:1.5;white-space:normal}
+.cap-row .icons{color:#7c838d;display:flex;gap:9px;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 4px}
+.chips span{font-size:.76rem;font-weight:700;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+.chips span.on{color:var(--on-mint);background:var(--mint);border-color:var(--mint)}
+.timeline{margin-top:14px;height:42px;border-radius:10px;background:repeating-linear-gradient(90deg,#22262d 0 34px,#1a1d22 34px 36px);position:relative;overflow:hidden}
+.timeline::after{content:"";position:absolute;top:0;bottom:0;left:38%;width:2px;background:var(--mint)}
+.timeline .clip{position:absolute;top:8px;bottom:8px;left:6%;right:14%;background:rgba(46,230,168,.16);border:1px solid rgba(46,230,168,.45);border-radius:7px}
+.mock-side{border-left:1px solid var(--line);background:var(--bg2);padding:16px 14px}
+.mock-side h4{margin:0 0 10px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.phone{width:104px;margin:0 auto 14px;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line2);background:linear-gradient(165deg,#243447,#10151d 55%,#0c2b21);position:relative;overflow:hidden}
+.phone::before{content:"";position:absolute;inset:auto -20% 34% -20%;height:46%;background:radial-gradient(closest-side,rgba(46,230,168,.35),transparent)}
+.phone .play{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.phone .cap{position:absolute;left:8px;right:8px;bottom:16px;text-align:center;font-family:"Noto Nastaliq Urdu",serif;font-size:.82rem;line-height:1.9;background:rgba(0,0,0,.55);border-radius:8px;padding:2px 6px}
+.phone .cap mark{background:var(--mint);color:var(--on-mint);border-radius:5px;padding:0 5px}
+.tpl-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl-mini div{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:.72rem;font-weight:800;background:var(--panel)}
+.tpl-mini .t1{color:var(--mint)} .tpl-mini .t2{color:var(--amber)} .tpl-mini .t3{color:var(--blue)} .tpl-mini .t4{color:var(--violet)}
+
+/* ---------- sections ---------- */
+section{padding:64px 0}
+section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.sec-head{max-width:46rem;margin-bottom:34px}
+.kicker{display:inline-block;color:var(--mint);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(1.65rem,3.6vw,2.35rem);letter-spacing:-.026em;margin:0 0 10px;line-height:1.18;font-weight:800}
+.sub{color:var(--muted);margin:0}
+.sub b{color:var(--mint)}
+
+/* ---------- library / categories ---------- */
+.library-tools{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-bottom:18px}
+@media(max-width:640px){.library-tools{grid-template-columns:1fr}}
+.search{position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line2);color:var(--text);border-radius:14px;padding:14px 16px 14px 46px;font-size:1rem;font-family:inherit;outline:none;transition:border-color .15s}
+.search input:focus{border-color:var(--mint)}
+.search input::placeholder{color:var(--faint)}
+.result-count{color:var(--muted);font-weight:700;font-size:.92rem;white-space:nowrap}
+.result-count b{color:var(--mint)}
+.cats{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.cat-btn{background:var(--panel);border:1px solid var(--line2);color:var(--muted);font-family:inherit;font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+.cat-btn:hover{color:var(--text);border-color:#454c5a}
+.cat-btn.active{background:var(--mint);border-color:var(--mint);color:var(--on-mint)}
+.cat-btn .c{opacity:.65;font-weight:800;margin-left:5px;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .18s,transform .18s;animation:cardIn .35s ease both}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card.featured{border-color:rgba(46,230,168,.45);background:linear-gradient(160deg,#14201b,var(--panel) 55%)}
+.card-top{display:flex;align-items:flex-start;gap:14px}
+.app-icon{width:54px;height:54px;flex:0 0 54px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:1.02rem;letter-spacing:.02em;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 22px rgba(0,0,0,.35)}
+.card h3{margin:2px 0 3px;font-size:1.06rem;line-height:1.3}
+.card .meta{color:var(--faint);font-size:.82rem;font-weight:700}
+.badge{margin-left:auto;flex:0 0 auto;font-size:.7rem;font-weight:800;letter-spacing:.04em;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.badge.free{background:var(--mint-dark);color:var(--mint);border:1px solid rgba(46,230,168,.4)}
+.badge.soon{background:var(--panel3);color:var(--muted);border:1px solid var(--line2)}
+.badge.official{background:#12233a;color:var(--blue);border:1px solid rgba(90,169,255,.45)}
+.card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.72rem;font-weight:700;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.card-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:2px}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:.9rem;padding:11px 16px;border-radius:12px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
+.dl-btn.primary{background:var(--mint);color:var(--on-mint)}
+.dl-btn.primary:hover{background:var(--mint2)}
+.dl-btn.ghost{background:var(--panel2);color:var(--text);border-color:var(--line2)}
+.dl-btn.ghost:hover{background:var(--panel3)}
+.dl-btn.official{background:#12233a;color:#cfe5ff;border-color:rgba(90,169,255,.5)}
+.dl-btn.official:hover{background:#17304f}
+.empty{display:none;text-align:center;background:var(--panel);border:1px dashed var(--line2);border-radius:var(--radius);padding:48px 24px}
+.empty.show{display:block}
+.empty .big{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:var(--panel2);display:grid;place-items:center;color:var(--mint)}
+.empty h3{margin:0 0 8px;font-size:1.2rem}
+.empty p{margin:0 auto 20px;color:var(--muted);max-width:26rem}
+.legal-note{margin-top:22px;display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:.9rem}
+.legal-note svg{color:var(--blue);flex:0 0 auto;margin-top:2px}
+.legal-note b{color:var(--text)}
+
+/* ---------- features ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:920px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .18s,transform .18s}
+.feat:hover{border-color:var(--line2);transform:translateY(-3px)}
+.feat .ic{width:46px;height:46px;border-radius:13px;background:var(--mint-dark);color:var(--mint);display:grid;place-items:center;margin-bottom:15px}
+.feat h3{margin:0 0 6px;font-size:1.05rem}
+.feat p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* ---------- templates ---------- */
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:920px){.tpl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tpl-grid{grid-template-columns:1fr}}
+.tpl{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);transition:border-color .18s,transform .18s}
+.tpl:hover{border-color:var(--line2);transform:translateY(-3px)}
+.tpl .stage{height:132px;display:grid;place-items:center;padding:18px;text-align:center;position:relative}
+.tpl .stage .line{font-family:"Noto Nastaliq Urdu",serif;font-size:1.25rem;line-height:2}
+.tpl .stage .line.roman-line{font-family:inherit;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.tpl .info{padding:16px 20px;border-top:1px solid var(--line)}
+.tpl .info h3{margin:0 0 3px;font-size:.98rem}
+.tpl .info p{margin:0;color:var(--muted);font-size:.87rem}
+.st-mint{background:linear-gradient(150deg,#0d2b21,#0a0f0d)} .st-mint .line{color:#fff} .st-mint mark{background:var(--mint);color:var(--on-mint);border-radius:6px;padding:0 7px}
+.st-bold{background:linear-gradient(150deg,#2a2113,#12100b)} .st-bold .line{color:var(--amber);font-weight:700}
+.st-pop{background:linear-gradient(150deg,#33131c,#140a10)} .st-pop .line{color:#fff} .st-pop mark{background:var(--red);color:#fff;border-radius:6px;padding:0 7px}
+.st-clean{background:linear-gradient(150deg,#1b2432,#0d1118)} .st-clean .line{color:#eaf2ff}
+.st-neon{background:linear-gradient(150deg,#221638,#0f0b1c)} .st-neon .line{color:var(--violet);text-shadow:0 0 18px rgba(177,140,255,.55)}
+.st-min{background:linear-gradient(150deg,#22262d,#101215)} .st-min .line{color:#fff;background:rgba(0,0,0,.55);border-radius:9px;padding:2px 14px}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:920px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+.step::after{content:attr(data-n);position:absolute;right:10px;top:-14px;font-size:4.6rem;font-weight:800;color:rgba(255,255,255,.045);line-height:1}
+.step .n{width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--on-mint);font-weight:800;display:grid;place-items:center;margin-bottom:15px;position:relative;z-index:1}
+.step h3{margin:0 0 6px;font-size:1.02rem;position:relative;z-index:1}
+.step p{margin:0;color:var(--muted);font-size:.93rem;position:relative;z-index:1}
+
+/* ---------- comparison ---------- */
+.compare{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:1.15fr 1fr 1fr;border-top:1px solid var(--line)}
+.cmp-row:first-child{border-top:0;background:var(--bg2)}
+.cmp-row>div{padding:16px 20px;font-size:.94rem}
+.cmp-row .feat-name{font-weight:700}
+.cmp-row .ours{color:var(--text);background:rgba(46,230,168,.05);border-inline:1px solid rgba(46,230,168,.18)}
+.cmp-row .theirs{color:var(--muted)}
+.cmp-head{font-weight:800}
+.cmp-head .ours{color:var(--mint)}
+.cmp-row .yes{color:var(--mint);font-weight:800;margin-right:6px}
+@media(max-width:680px){
+  .cmp-row{grid-template-columns:1fr 1fr}
+  .cmp-row .feat-name{grid-column:1/-1;padding-bottom:2px;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+  .cmp-row>div{padding:12px 16px}
+  .cmp-head .feat-name{display:none}
+}
+
+/* ---------- system ---------- */
+.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.sys-grid{grid-template-columns:1fr}}
+.sys{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.sys h3{margin:0 0 16px;display:flex;align-items:center;gap:11px;font-size:1.08rem}
+.sys h3 svg{color:var(--mint)}
+.sys ul{list-style:none;margin:0;padding:0}
+.sys li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid var(--line);font-size:.95rem}
+.sys li:first-child{border-top:0}
+.sys li span{color:var(--muted)}
+.sys li b{text-align:right;font-weight:700}
+
+/* ---------- faq ---------- */
+.faq{max-width:780px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .15s}
+details[open]{border-color:var(--line2)}
+summary{cursor:pointer;font-weight:700;padding:17px 20px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mint);font-size:1.35rem;font-weight:800;line-height:1;flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details .a{padding:0 20px 19px;color:var(--muted)}
+details .a b{color:var(--text)}
+
+/* ---------- cta / footer ---------- */
+.cta{position:relative;background:linear-gradient(150deg,#12241c,var(--panel) 60%);border:1px solid rgba(46,230,168,.3);border-radius:24px;padding:48px 28px;text-align:center;overflow:hidden}
+.cta h2{margin-bottom:8px}
+.cta p{color:var(--muted);margin:0 auto 28px;max-width:34rem}
+.cta .downloads{justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);font-size:.92rem;background:var(--bg2)}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:space-between}
+.foot .dev b{color:var(--text)}
+.foot .small{font-size:.82rem;color:var(--faint);max-width:34rem;margin-top:8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px}
+.foot-links a{text-decoration:none;color:var(--muted);font-weight:600;padding:8px 10px;border-radius:9px}
+.foot-links a:hover{color:var(--text);background:var(--panel2)}
+
+/* ---------- toast / reveal ---------- */
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:#22262d;color:var(--text);border:1px solid var(--line2);border-radius:14px;padding:14px 20px;font-weight:600;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;max-width:min(92vw,460px);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--mint)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Urdu Caption Studio home">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Urdu Caption Studio logo">
+        <circle cx="32" cy="32" r="30" fill="#16283f"/>
+        <circle cx="32" cy="32" r="30" fill="none" stroke="#e63946" stroke-width="3"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#f4f6f5" stroke-width="2" stroke-dasharray="5 6"/>
+        <path d="M18 40c7 6 21 6 28-3" fill="none" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+        <path d="M22 30h20M26 23h12" stroke="#f4f6f5" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span>Urdu Caption Studio<small>by Yaseen Jasra · TECH ROVIX</small></span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#software" class="hide-m">Software</a>
+      <a href="#features" class="hide-m">Features</a>
+      <a href="#templates" class="hide-m">Templates</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download" class="nav-cta">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> Free software — PC &amp; Android</span>
+        <h1>Urdu captions,<br>auto ban jayein <span class="accent">ek click mein.</span></h1>
+        <p class="tagline">Professional AI caption software for <strong>Urdu Native, Roman Urdu, English and Khowar</strong>. Video upload karo, captions khud ban jayenge — style lagao, export kar do.</p>
+        <p class="roman">Kahin se bhi beth kar download karo. <b>Koi payment nahi, koi watermark nahi.</b></p>
+        <div class="downloads" id="download">
+          <a class="btn btn-pc" href="https://github.com/urdu-caption-studio/urdu-caption-studio/releases/download/v7.8.2/UrduCaptionStudio-Setup-v7.8.2.exe" data-download="pc">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span>Download for PC<small>Windows · v7.8.2 · 72 MB</small></span>
+          </a>
+          <a class="btn btn-android" href="https://github.com/urdu-caption-studio/urdu-caption-studio/releases/download/v7.8.2/UrduCaptionStudio-Mobile-v10.2.apk" data-download="android">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <span>Download for Android<small>Mobile App · v10.2 · 4.2 MB</small></span>
+          </a>
+        </div>
+        <p class="free-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Bilkul free hai — pehli dafa caption model download hoga, us ke baad offline bhi chalega.
+        </p>
+        <div class="hero-points">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>112 templates</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>4 caption languages</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>No watermark</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Offline captions</span>
+        </div>
+      </div>
+
+      <div class="mock-wrap">
+        <div class="mock-glow" aria-hidden="true"></div>
+        <div class="mock" aria-label="Preview of the Urdu Caption Studio editor">
+          <div class="mock-head">
+            <span class="d" style="background:#e63946"></span>
+            <span class="d" style="background:#f4b740"></span>
+            <span class="d" style="background:#2ee6a8"></span>
+            <span class="title">Urdu Caption Studio — Editor</span>
+            <span class="export">Export</span>
+          </div>
+          <div class="mock-body">
+            <div class="rail" aria-hidden="true">
+              <svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h6M7 15.5h10"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+            </div>
+            <div class="mock-main">
+              <h3>Captions</h3>
+              <p class="sub2">Auto-generated · Urdu Native</p>
+              <div class="cap-row active">
+                <span class="num">1</span>
+                <span class="txt" lang="ur" dir="rtl">یہ <mark>سافٹ ویئر</mark> بالکل مفت ہے</span>
+                <span class="icons" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+              </div>
+              <div class="chips" aria-hidden="true"><span>یہ</span><span class="on">سافٹ ویئر</span><span>بالکل</span><span>مفت</span><span>ہے</span></div>
+              <div class="cap-row">
+                <span class="num">2</span>
+                <span class="txt" lang="ur" dir="rtl">ویڈیو اپلوڈ کریں، کیپشن خود بن جائے گا</span>
+                <span class="icons" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+              </div>
+              <div class="cap-row">
+                <span class="num">3</span>
+                <span class="txt roman-txt">Roman Urdu captions bhi miltay hain</span>
+                <span class="icons" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+              </div>
+              <div class="timeline" aria-hidden="true"><div class="clip"></div></div>
+            </div>
+            <div class="mock-side" aria-hidden="true">
+              <h4>Preview</h4>
+              <div class="phone">
+                <span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg></span>
+                <span class="cap" lang="ur" dir="rtl">یہ <mark>سافٹ ویئر</mark> مفت ہے</span>
+              </div>
+              <h4>Templates</h4>
+              <div class="tpl-mini">
+                <div class="t1">Mint Bold</div><div class="t2">Golden</div>
+                <div class="t3">Clean Blue</div><div class="t4">Neon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SOFTWARE LIBRARY ============ -->
+  <section id="software" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Software Library</span>
+        <h2>Saray software, ek hi jagah</h2>
+        <p class="sub">Category chuno ya search karo — <b>Android apps, PC software, video, photo, AI tools, games</b> aur bohat kuch. Naya software yahan add hota rahega.</p>
+      </div>
+
+      <div class="library-tools">
+        <div class="search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="Software search karo… masalan: caption, photo, office" aria-label="Search software">
+        </div>
+        <div class="result-count" id="resultCount" aria-live="polite"></div>
+      </div>
+
+      <div class="cats" id="catBar" role="group" aria-label="Software categories"></div>
+
+      <div class="grid" id="cardGrid"></div>
+
+      <div class="empty" id="emptyState">
+        <div class="big">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 5A3 3 0 0 0 6 18c.8 0 1.6-.4 2.1-1L9.4 15h5.2l1.3 2c.5.6 1.3 1 2.1 1a3 3 0 0 0 3-2.4l.9-5A4.7 4.7 0 0 0 17.3 5Z"/></svg>
+        </div>
+        <h3 id="emptyTitle">Coming Soon</h3>
+        <p id="emptyText">Is category mein software jald add hoga. Tab tak doosri categories dekh lein.</p>
+        <button class="dl-btn primary" id="emptyReset" type="button">Saray software dekho</button>
+      </div>
+
+      <div class="legal-note">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8Z"/><path d="m9 11.5 2 2 4-4"/></svg>
+        <span><b>Official link</b> walay cards (Windows, MS Office, IDM, drivers waghera) seedha un ki <b>official website</b> par le jatay hain. Yahan koi cracked ya pirated software nahi milta — Windows aur Office ke liye valid license zaroori hota hai.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Urdu Caption Studio</span>
+        <h2>Features — kya kya milta hai</h2>
+        <p class="sub">Reels, shorts aur long videos ke liye professional captions. <b>Sab kuch free</b>, koi chhupa charge nahi.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>Auto Captions (AI)</h3>
+          <p>Video ki awaz sun kar captions khud ban jate hain — Urdu Native, Roman Urdu, English aur Khowar style mein.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>112 Caption Templates</h3>
+          <p>Ready-made styles ek click mein lagao — bold, colorful, minimal, har video ke mood ke hisaab se.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <h3>Word-by-Word Highlight</h3>
+          <p>Jo lafz bola ja raha ho, wohi rang mein chamakta hai — bilkul viral reels wale style mein.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></div>
+          <h3>Export MP4 &amp; SRT</h3>
+          <p>Captions video par laga kar MP4 export karo, ya alag SRT subtitle file bhi nikaal sakte ho.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path d="m3 3 18 18"/></svg></div>
+          <h3>Offline Kaam Karta Hai</h3>
+          <p>Pehli dafa model download ho jaye, phir internet ke baghair bhi captions bante hain. Video aap ke paas hi rehti hai.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/></svg></div>
+          <h3>No Watermark</h3>
+          <p>Export ki hui video par koi logo ya watermark nahi aata. Video bilkul saaf, aap ki apni.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEMPLATES ============ -->
+  <section id="templates" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Templates Showcase</span>
+        <h2>Caption styles ki jhalak</h2>
+        <p class="sub">Software ke andar <b>112 ready-made templates</b> hain. Kuch mashhoor styles yeh rahay — ek click mein lag jata hai.</p>
+      </div>
+      <div class="tpl-grid">
+        <article class="tpl reveal">
+          <div class="stage st-mint"><span class="line" lang="ur" dir="rtl">یہ <mark>سافٹ ویئر</mark> مفت ہے</span></div>
+          <div class="info"><h3>Mint Highlight</h3><p>Bola janay wala lafz mint rang mein chamakta hai.</p></div>
+        </article>
+        <article class="tpl reveal">
+          <div class="stage st-bold"><span class="line" lang="ur" dir="rtl">دل کی بات، دل سے</span></div>
+          <div class="info"><h3>Golden Bold</h3><p>Poetry aur emotional videos ke liye garam sunahra style.</p></div>
+        </article>
+        <article class="tpl reveal">
+          <div class="stage st-pop"><span class="line" lang="ur" dir="rtl">ابھی <mark>ڈاؤن لوڈ</mark> کرو</span></div>
+          <div class="info"><h3>Red Pop</h3><p>Tech aur promo videos ke liye tez, numaya style.</p></div>
+        </article>
+        <article class="tpl reveal">
+          <div class="stage st-clean"><span class="line" lang="ur" dir="rtl">کہانی شروع ہوتی ہے</span></div>
+          <div class="info"><h3>Clean Blue</h3><p>Story aur informative videos ke liye saaf suthra style.</p></div>
+        </article>
+        <article class="tpl reveal">
+          <div class="stage st-neon"><span class="line roman-line">Roman Urdu Style</span></div>
+          <div class="info"><h3>Neon Roman</h3><p>Roman Urdu captions ke liye chamakta neon look.</p></div>
+        </article>
+        <article class="tpl reveal">
+          <div class="stage st-min"><span class="line" lang="ur" dir="rtl">سادہ اور صاف</span></div>
+          <div class="info"><h3>Minimal Box</h3><p>Halki si kaali patti par saaf text — har video par suit karta hai.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">How It Works</span>
+        <h2>Install karna asaan hai</h2>
+        <p class="sub">Sirf <b>4 steps</b> — do minute mein shuru kar sakte ho.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal" data-n="1">
+          <div class="n">1</div>
+          <h3>Download karo</h3>
+          <p>Upar wale button se PC (Windows) ya Android version download karo.</p>
+        </div>
+        <div class="step reveal" data-n="2">
+          <div class="n">2</div>
+          <h3>Install karo</h3>
+          <p>Download ki hui file kholo aur install kar lo. Android par “Install anyway” aa sakta hai, woh dabaa do.</p>
+        </div>
+        <div class="step reveal" data-n="3">
+          <div class="n">3</div>
+          <h3>Login karo</h3>
+          <p>Apne account se login karo. Pehli dafa caption model download hoga — internet on rakho.</p>
+        </div>
+        <div class="step reveal" data-n="4">
+          <div class="n">4</div>
+          <h3>Video upload karo</h3>
+          <p>Video chuno, language select karo, captions khud ban jayenge. Style lagao aur export kar do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARISON ============ -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Comparison</span>
+        <h2>Free vs paid online tools</h2>
+        <p class="sub">Saaf aur sachhi baat — <b>koi jhoota dawa nahi</b>. Paid tools tez server par chalte hain, lekin un ki qeemat aur limits hoti hain.</p>
+      </div>
+      <div class="compare reveal" role="table" aria-label="Comparison of Urdu Caption Studio with typical paid online caption tools">
+        <div class="cmp-row cmp-head" role="row">
+          <div class="feat-name"></div>
+          <div class="ours">Urdu Caption Studio</div>
+          <div class="theirs">Aam paid online tools</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="feat-name">Qeemat</div>
+          <div class="ours"><span class="yes">✓</span>Bilkul free, koi card nahi</div>
+          <div class="theirs">Monthly subscription ya trial limits</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="feat-name">Watermark</div>
+          <div class="ours"><span class="yes">✓</span>Export par koi watermark nahi</div>
+          <div class="theirs">Free plan par aksar watermark aata hai</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="feat-name">Urdu / Roman / Khowar</div>
+          <div class="ours"><span class="yes">✓</span>Urdu Native, Roman Urdu, English, Khowar</div>
+          <div class="theirs">Urdu support har tool mein nahi hota</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="feat-name">Internet</div>
+          <div class="ours"><span class="yes">✓</span>Model download ke baad offline bhi chalta hai</div>
+          <div class="theirs">Har dafa internet aur server upload chahiye</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="feat-name">Video privacy</div>
+          <div class="ours"><span class="yes">✓</span>Video aap ke PC/mobile par hi rehti hai</div>
+          <div class="theirs">Video un ke server par upload hoti hai</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="feat-name">Speed</div>
+          <div class="ours">Aap ke PC/mobile ki taqat par munhasir hai</div>
+          <div class="theirs">Paid server ki wajah se aksar tez hota hai</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SYSTEM ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">System Requirements</span>
+        <h2>Aam PC aur mobile par chal jata hai</h2>
+        <p class="sub">Mehenga computer <b>zaroori nahi</b> — yehi minimum chahiye.</p>
+      </div>
+      <div class="sys-grid">
+        <div class="sys reveal">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> PC — Windows v7.8.2</h3>
+          <ul>
+            <li><span>Windows</span><b>Windows 10 / 11 (64-bit)</b></li>
+            <li><span>RAM</span><b>4 GB ya zyada</b></li>
+            <li><span>Khali jagah</span><b>Model ke liye ~2 GB</b></li>
+            <li><span>Internet</span><b>Sirf pehli dafa model download ke liye</b></li>
+          </ul>
+        </div>
+        <div class="sys reveal">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg> Android — Mobile v10.2</h3>
+          <ul>
+            <li><span>Android</span><b>Android 8 ya naya</b></li>
+            <li><span>RAM</span><b>3 GB ya zyada</b></li>
+            <li><span>Khali jagah</span><b>Model ke liye ~1 GB</b></li>
+            <li><span>Internet</span><b>Sirf pehli dafa model download ke liye</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2>Aksar sawal</h2>
+        <p class="sub">Download se pehle jo sawal zehen mein aate hain, un ke jawab yahan hain.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Kya yeh software waqai free hai?</summary>
+          <div class="a">Ji haan, <b>bilkul free hai</b>. Koi payment, card ya paid plan nahi chahiye. Captions banane aur export karne par koi watermark bhi nahi aata.</div>
+        </details>
+        <details>
+          <summary>Kya internet har dafa chahiye hoga?</summary>
+          <div class="a">Nahi. Sirf <b>pehli dafa</b> caption model download karne ke liye internet chahiye. Us ke baad software <b>offline</b> bhi captions bana deta hai, aur aap ki video aap ke PC/mobile par hi rehti hai.</div>
+        </details>
+        <details>
+          <summary>PC par “Windows protected your PC” (SmartScreen) aa raha hai, kya karoon?</summary>
+          <div class="a">Yeh aam baat hai naye software ke sath. <b>“More info”</b> par click karo, phir <b>“Run anyway”</b> dabaa do — software install ho jayega.</div>
+        </details>
+        <details>
+          <summary>Kaun si languages ke captions bante hain?</summary>
+          <div class="a"><b>Urdu Native</b> (اردو), <b>Roman Urdu</b>, <b>English</b> aur <b>Khowar</b> style captions bante hain. Saaf awaz par result sab se behtar aata hai — export se pehle captions ek dafa parh lena achi aadat hai.</div>
+        </details>
+        <details>
+          <summary>Windows ISO, MS Office aur IDM yahan se milenge?</summary>
+          <div class="a">In ke cards par <b>“Official link”</b> laga hai — woh aap ko seedha <b>Microsoft / official website</b> par le jatay hain, jahan se asal file download hoti hai. Yahan koi cracked version nahi milta. Windows aur Office chalane ke liye <b>valid license</b> zaroori hota hai, aur IDM ka official trial 30 din ka hota hai. Free alternative ke tor par <b>LibreOffice, WPS Office</b> aur hamara <b>Ultra Download Manager</b> bhi library mein mojood hain.</div>
+        </details>
+        <details>
+          <summary>Baaki software (Coming Soon walay) kab milenge?</summary>
+          <div class="a">Har software ka download link tayyar hotay hi usi card par lag jayega. <b>Urdu Caption Studio</b> sab se pehle available hoga, baaki aik aik kar ke add hotay jayenge — games bhi isi tarah ayengi.</div>
+        </details>
+        <details>
+          <summary>Android app kahan se milegi?</summary>
+          <div class="a">Isi page par <b>Android v10.2</b> wala download button hai. Is ke ilawa PC software ke Dashboard se bhi mobile app download ho jati hai.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Abhi download karo — free hai</h2>
+        <p>PC ho ya mobile, Urdu Caption Studio dono par chalta hai. Video upload karo, captions khud ban jayenge.</p>
+        <div class="downloads">
+          <a class="btn btn-pc" href="https://github.com/urdu-caption-studio/urdu-caption-studio/releases/download/v7.8.2/UrduCaptionStudio-Setup-v7.8.2.exe" data-download="pc">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span>Download for PC<small>Windows · v7.8.2 · 72 MB</small></span>
+          </a>
+          <a class="btn btn-android" href="https://github.com/urdu-caption-studio/urdu-caption-studio/releases/download/v7.8.2/UrduCaptionStudio-Mobile-v10.2.apk" data-download="android">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <span>Download for Android<small>Mobile App · v10.2 · 4.2 MB</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="dev">Developer: <b>Yaseen Jasra</b> · <b>TECH ROVIX</b></div>
+      <div class="small">Urdu Caption Studio PC v7.8.2 · Android v10.2 · Free download. Windows, Microsoft Office, IDM aur doosray brands ke naam un ke asal owners ke trademarks hain — un ke cards sirf official websites ki taraf ishara karte hain.</div>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#software">Software</a>
+      <a href="#features">Features</a>
+      <a href="#templates">Templates</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     SOFTWARE LIBRARY DATA
+     Naya software add karna ho to bas is list mein ek entry
+     aur jor dein — card, search aur category filter khud ban
+     jayenge.
+     fields: name, desc, platform, version, cats[], badge,
+             color (icon gradient), initials,
+             actions: [{label, kind: pc|android|soon|official, url}]
+     ============================================================ */
+  var CATEGORIES = [
+    {id:"all",        label:"All Software"},
+    {id:"android",    label:"Android Apps"},
+    {id:"pc",         label:"PC Software"},
+    {id:"video",      label:"Video Editing"},
+    {id:"caption",    label:"Caption Studio"},
+    {id:"photo",      label:"Photo Editing"},
+    {id:"games-mobile",label:"Games (Mobile)"},
+    {id:"games-pc",   label:"Games (PC)"},
+    {id:"ai",         label:"AI Tools"},
+    {id:"business",   label:"Business / Shop"},
+    {id:"utilities",  label:"Utilities"},
+    {id:"keyboard",   label:"Keyboard & Typing"},
+    {id:"download",   label:"Download Manager"},
+    {id:"windows-iso",label:"Windows ISO"},
+    {id:"drivers",    label:"Drivers & Tools"},
+    {id:"office",     label:"Office & PDF"},
+    {id:"chat",       label:"Chat & Social"},
+    {id:"security",   label:"Security & Recovery"}
+  ];
+  var CAT_LABEL = {};
+  CATEGORIES.forEach(function(c){ CAT_LABEL[c.id] = c.label; });
+
+  var SOFTWARE = [
+    {
+      name:"Urdu Caption Studio",
+      desc:"Free AI captions — Urdu Native, Roman Urdu, English aur Khowar. 112 templates, word highlight, MP4 + SRT export, no watermark.",
+      platform:"Windows + Android", version:"PC v7.8.2 · Android v10.2",
+      cats:["caption","video","ai","pc","android"], badge:"free", featured:true,
+      color:"linear-gradient(145deg,#e63946,#16283f)", initials:"UC",
+      actions:[
+        {label:"PC Download", kind:"pc"},
+        {label:"Android Download", kind:"android"}
+      ]
+    },
+    {
+      name:"WA Deleted Recovery",
+      desc:"WhatsApp ke deleted messages, photo, voice aur video apne phone par save aur recover karo. PIN lock ke sath.",
+      platform:"Android", version:"v12.3",
+      cats:["android","security","chat"], badge:"soon",
+      color:"linear-gradient(145deg,#1faa59,#0b3d24)", initials:"WA",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"LOVE CAMERA PRO",
+      desc:"Photo editor + live filter camera — Beauty, Skin, Makeup aur Trending filters, natural clean look ke sath.",
+      platform:"Android", version:"v53.0",
+      cats:["android","photo","ai"], badge:"soon",
+      color:"linear-gradient(145deg,#e63946,#7a1030)", initials:"LC",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"Product Photo Studio",
+      desc:"Company product photos ke liye offline studio — background change, mockup templates aur high-size export.",
+      platform:"Android", version:"v3.1",
+      cats:["android","photo","business","ai"], badge:"soon",
+      color:"linear-gradient(145deg,#f4b740,#8a4b12)", initials:"PP",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"Shop Billing Pro",
+      desc:"Dukaan ke liye billing, khata, stock, POS aur reports — Roman Urdu voice ke sath.",
+      platform:"Android + Windows", version:"v2.9",
+      cats:["business","android","pc","utilities"], badge:"soon",
+      color:"linear-gradient(145deg,#2e9be6,#123a5e)", initials:"SB",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"Magic Eraser Studio",
+      desc:"Photo se ghair-zaroori cheezain aur log remove karo, background badlo — sab kuch phone par, offline.",
+      platform:"Android", version:"v1.0",
+      cats:["android","photo","ai"], badge:"soon",
+      color:"linear-gradient(145deg,#b18cff,#3d1e6e)", initials:"ME",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"Prompt Photo Studio",
+      desc:"Prompt likho, style chuno aur nayi photo banao — free, bina account ke. PC aur Android dono par.",
+      platform:"Android + Windows", version:"v1.0",
+      cats:["photo","ai","android","pc"], badge:"soon",
+      color:"linear-gradient(145deg,#ff7ab6,#6e1440)", initials:"PR",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"WiFi Control Pro",
+      desc:"Apne modem se connected users dekho aur kisi ko bhi block / unblock karo — ghar ke WiFi ka pura control.",
+      platform:"Android", version:"v1.0",
+      cats:["android","utilities","security","drivers"], badge:"soon",
+      color:"linear-gradient(145deg,#2ee6a8,#0b4a38)", initials:"Wi",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"AI ID Remover",
+      desc:"Photo ki hidden metadata (EXIF, GPS, AI tags) saaf karo aur natural look do — bilkul offline.",
+      platform:"Android", version:"v1.4",
+      cats:["android","photo","ai","security","utilities"], badge:"soon",
+      color:"linear-gradient(145deg,#5aa9ff,#1c2f5e)", initials:"AI",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"Smart Urdu Keyboard",
+      desc:"Roman likho, Urdu ban jaye — offline keyboard, voice typing aur photo editor ke sath.",
+      platform:"Android", version:"v1.2",
+      cats:["android","keyboard","ai","utilities"], badge:"soon",
+      color:"linear-gradient(145deg,#34c759,#14532d)", initials:"SK",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"Ultra Download Manager",
+      desc:"Hamara apna free download manager — tez download, pause/resume aur queue. IDM ka free alternative.",
+      platform:"Windows", version:"v1.4",
+      cats:["pc","download","utilities"], badge:"soon",
+      color:"linear-gradient(145deg,#2ee6a8,#0d3b5e)", initials:"UD",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"ClipDub Studio Pro",
+      desc:"Video saaf karo ya Urdu / Hindi / English mein dub karo — MP4 aur SRT export ke sath.",
+      platform:"Windows", version:"v1.0",
+      cats:["pc","video","ai","caption"], badge:"soon",
+      color:"linear-gradient(145deg,#ff9f43,#7a3410)", initials:"CD",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+    {
+      name:"YasChat",
+      desc:"Apni chat app — account bana kar doston se chat karo, email verification ke sath.",
+      platform:"Android", version:"v1.0",
+      cats:["android","chat"], badge:"soon",
+      color:"linear-gradient(145deg,#4cc9f0,#173a5e)", initials:"YC",
+      actions:[{label:"Coming Soon", kind:"soon"}]
+    },
+
+    /* ---- Official-link cards (sirf official websites) ---- */
+    {
+      name:"Windows 11 ISO",
+      desc:"Microsoft ki official website se Windows 11 download karo. Chalane ke liye valid Windows license zaroori hai.",
+      platform:"Windows PC", version:"Official Microsoft page",
+      cats:["windows-iso","pc","drivers"], badge:"official",
+      color:"linear-gradient(145deg,#2e9be6,#0f2c4d)", initials:"W11",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.microsoft.com/en-us/software-download/windows11"}]
+    },
+    {
+      name:"Windows 10 ISO",
+      desc:"Microsoft ki official website se Windows 10 installation media / ISO download karo. Valid license zaroori hai.",
+      platform:"Windows PC", version:"Official Microsoft page",
+      cats:["windows-iso","pc","drivers"], badge:"official",
+      color:"linear-gradient(145deg,#5aa9ff,#1c2f5e)", initials:"W10",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.microsoft.com/software-download/windows10"}]
+    },
+    {
+      name:"Internet Download Manager (IDM)",
+      desc:"IDM ki official website se 30 din ka free trial download karo. Us ke baad license khareedna parta hai.",
+      platform:"Windows", version:"Official trial · 30 days",
+      cats:["download","pc","utilities"], badge:"official",
+      color:"linear-gradient(145deg,#f4b740,#6e4a10)", initials:"IDM",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.internetdownloadmanager.com/download.html"}]
+    },
+    {
+      name:"MS Office / Microsoft 365",
+      desc:"Word, Excel aur PowerPoint Microsoft ki official website se. License ya subscription zaroori hai — free alternative neeche LibreOffice hai.",
+      platform:"Windows + Android", version:"Official Microsoft page",
+      cats:["office","pc","android","business"], badge:"official",
+      color:"linear-gradient(145deg,#e65c2e,#6e2410)", initials:"MS",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.microsoft.com/microsoft-365/download-office"}]
+    },
+    {
+      name:"LibreOffice (Free)",
+      desc:"MS Office ka bilkul free alternative — Writer, Calc, Impress. Word / Excel / PowerPoint files khulti hain.",
+      platform:"Windows PC", version:"Free · Official site",
+      cats:["office","pc","business","utilities"], badge:"official",
+      color:"linear-gradient(145deg,#34c759,#0f4023)", initials:"LO",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.libreoffice.org/download/"}]
+    },
+    {
+      name:"WPS Office (Free)",
+      desc:"Documents, sheets, slides aur PDF ke liye free office suite — PC aur mobile dono par.",
+      platform:"Windows + Android", version:"Free · Official site",
+      cats:["office","pc","android","business"], badge:"official",
+      color:"linear-gradient(145deg,#e63946,#5e1020)", initials:"WPS",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.wps.com/download/"}]
+    },
+    {
+      name:"Intel Drivers",
+      desc:"Intel graphics, WiFi aur Bluetooth drivers Intel ki official website se — Driver & Support Assistant ke sath.",
+      platform:"Windows PC", version:"Official Intel page",
+      cats:["drivers","pc","utilities"], badge:"official",
+      color:"linear-gradient(145deg,#2e9be6,#0a2a4d)", initials:"IN",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.intel.com/content/www/us/en/support/detect.html"}]
+    },
+    {
+      name:"NVIDIA Drivers",
+      desc:"GeForce graphics card ke drivers NVIDIA ki official website se — apna card model chuno aur download karo.",
+      platform:"Windows PC", version:"Official NVIDIA page",
+      cats:["drivers","pc"], badge:"official",
+      color:"linear-gradient(145deg,#76b900,#2d4a00)", initials:"NV",
+      actions:[{label:"Official Download", kind:"official", url:"https://www.nvidia.com/Download/index.aspx"}]
+    }
+  ];
+
+  /* ---------- toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.innerHTML = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4200);
+  }
+  function bindDownload(el){
+    el.addEventListener('click', function(e){
+      var href = el.getAttribute('href');
+      if(!href || href === '#'){
+        e.preventDefault();
+        var kind = el.getAttribute('data-download');
+        var name = el.getAttribute('data-name');
+        if(kind === 'pc') showToast('<b>PC v7.8.2</b> ka download link jald yahan lag jayega. Thodi dair mein dobara check karein.');
+        else if(kind === 'android') showToast('<b>Android v10.2</b> ka download link jald yahan lag jayega. Thodi dair mein dobara check karein.');
+        else showToast('<b>' + (name || 'Yeh software') + '</b> ka download link jald yahan lag jayega — Coming Soon!');
+      }
+    });
+  }
+  document.querySelectorAll('[data-download]').forEach(bindDownload);
+
+  /* ---------- category bar ---------- */
+  var catBar = document.getElementById('catBar');
+  var grid = document.getElementById('cardGrid');
+  var emptyState = document.getElementById('emptyState');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptyText = document.getElementById('emptyText');
+  var resultCount = document.getElementById('resultCount');
+  var searchInput = document.getElementById('searchInput');
+
+  var activeCat = 'all';
+  var query = '';
+
+  function countFor(catId){
+    if(catId === 'all') return SOFTWARE.length;
+    return SOFTWARE.filter(function(s){ return s.cats.indexOf(catId) !== -1; }).length;
+  }
+
+  CATEGORIES.forEach(function(cat){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cat-btn' + (cat.id === 'all' ? ' active' : '');
+    btn.setAttribute('aria-pressed', cat.id === 'all' ? 'true' : 'false');
+    btn.dataset.cat = cat.id;
+    btn.innerHTML = cat.label + '<span class="c">' + countFor(cat.id) + '</span>';
+    btn.addEventListener('click', function(){
+      activeCat = cat.id;
+      catBar.querySelectorAll('.cat-btn').forEach(function(b){
+        var on = b.dataset.cat === activeCat;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+    catBar.appendChild(btn);
+  });
+
+  /* ---------- card rendering ---------- */
+  var BADGE = {
+    free:     {cls:'free',     text:'Free'},
+    soon:     {cls:'soon',     text:'Coming Soon'},
+    official: {cls:'official', text:'Official Link'}
+  };
+  var DL_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>';
+  var EXT_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
+
+  function actionHtml(sw, act){
+    if(act.kind === 'official'){
+      return '<a class="dl-btn official" href="' + act.url + '" target="_blank" rel="noopener noreferrer">' + EXT_ICON + act.label + '</a>';
+    }
+    if(act.kind === 'pc'){
+      return '<a class="dl-btn primary" href="https://github.com/urdu-caption-studio/urdu-caption-studio/releases/download/v7.8.2/UrduCaptionStudio-Setup-v7.8.2.exe" data-download="pc">' + DL_ICON + act.label + '</a>';
+    }
+    if(act.kind === 'android'){
+      return '<a class="dl-btn ghost" href="https://github.com/urdu-caption-studio/urdu-caption-studio/releases/download/v7.8.2/UrduCaptionStudio-Mobile-v10.2.apk" data-download="android">' + DL_ICON + act.label + '</a>';
+    }
+    return '<a class="dl-btn ghost" href="#" data-download="soon" data-name="' + sw.name + '">' + act.label + '</a>';
+  }
+
+  function cardHtml(sw, i){
+    var badge = BADGE[sw.badge] || BADGE.soon;
+    var tags = sw.cats.slice(0,3).map(function(c){
+      return '<span>' + (CAT_LABEL[c] || c) + '</span>';
+    }).join('');
+    var actions = sw.actions.map(function(a){ return actionHtml(sw, a); }).join('');
+    return '<article class="card' + (sw.featured ? ' featured' : '') + '" style="animation-delay:' + Math.min(i*45, 360) + 'ms">'
+      + '<div class="card-top">'
+      +   '<div class="app-icon" style="background:' + sw.color + '" aria-hidden="true">' + sw.initials + '</div>'
+      +   '<div><h3>' + sw.name + '</h3><div class="meta">' + sw.platform + ' · ' + sw.version + '</div></div>'
+      +   '<span class="badge ' + badge.cls + '">' + badge.text + '</span>'
+      + '</div>'
+      + '<p>' + sw.desc + '</p>'
+      + '<div class="tags">' + tags + '</div>'
+      + '<div class="card-actions">' + actions + '</div>'
+      + '</article>';
+  }
+
+  function matches(sw){
+    if(activeCat !== 'all' && sw.cats.indexOf(activeCat) === -1) return false;
+    if(!query) return true;
+    var hay = (sw.name + ' ' + sw.desc + ' ' + sw.platform + ' ' + sw.version + ' '
+      + sw.cats.map(function(c){ return CAT_LABEL[c] || c; }).join(' ')).toLowerCase();
+    return query.split(/\s+/).every(function(word){ return hay.indexOf(word) !== -1; });
+  }
+
+  function render(){
+    var list = SOFTWARE.filter(matches);
+    grid.innerHTML = list.map(cardHtml).join('');
+    grid.querySelectorAll('[data-download]').forEach(bindDownload);
+
+    var catLabel = CAT_LABEL[activeCat] || 'All Software';
+    resultCount.innerHTML = '<b>' + list.length + '</b> software'
+      + (activeCat !== 'all' ? ' · ' + catLabel : '')
+      + (query ? ' · “' + query + '”' : '');
+
+    if(list.length === 0){
+      emptyState.classList.add('show');
+      grid.style.display = 'none';
+      if(query){
+        emptyTitle.textContent = 'Kuch nahi mila';
+        emptyText.textContent = '“' + query + '” ke liye koi software nahi mila. Doosra naam likh kar try karein.';
+      } else if(activeCat === 'games-mobile' || activeCat === 'games-pc'){
+        emptyTitle.textContent = catLabel + ' — Coming Soon';
+        emptyText.textContent = 'Games jald yahan add hongi, mobile aur PC dono ke liye. Tab tak baaki software dekh lein.';
+      } else {
+        emptyTitle.textContent = catLabel + ' — Coming Soon';
+        emptyText.textContent = 'Is category mein software jald add hoga. Tab tak doosri categories dekh lein.';
+      }
+    } else {
+      emptyState.classList.remove('show');
+      grid.style.display = '';
+    }
+  }
+
+  searchInput.addEventListener('input', function(){
+    query = searchInput.value.trim().toLowerCase();
+    render();
+  });
+
+  document.getElementById('emptyReset').addEventListener('click', function(){
+    activeCat = 'all';
+    query = '';
+    searchInput.value = '';
+    catBar.querySelectorAll('.cat-btn').forEach(function(b){
+      var on = b.dataset.cat === 'all';
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  });
+
+  render();
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
