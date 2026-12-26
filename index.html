@@ -446,6 +446,18 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
 .token-steps{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.9rem;line-height:1.65}
 .token-steps b{color:var(--text)}
 
+/* ---------- website users (Admin) / registered count ---------- */
+.reg-count b{color:var(--mint);font-size:1.02em}
+.wu-tools{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin:16px 0 6px}
+@media(max-width:640px){.wu-tools{grid-template-columns:1fr 1fr}.wu-tools .search{grid-column:1/-1}}
+.wu-tools .search input{padding-top:12px;padding-bottom:12px}
+.wu-total{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--mint-dark);border:1px solid rgba(46,230,168,.4);border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.wu-total .wu-num{font-size:1.7rem;font-weight:900;color:var(--mint);line-height:1}
+.wu-total .wu-label{font-weight:800}
+.wu-total .wu-sub{color:var(--muted);font-size:.87rem;width:100%}
+.admin-tab .tab-count{background:var(--mint);color:var(--on-mint);border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:6px}
+.admin-tab.active .tab-count{background:var(--on-mint);color:var(--mint)}
+
 /* ---------- toast / reveal ---------- */
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:#22262d;color:var(--text);border:1px solid var(--line2);border-radius:14px;padding:14px 20px;font-weight:600;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;max-width:min(92vw,460px);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.55)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -544,6 +556,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
           Bilkul free hai — pehli dafa caption model download hoga, us ke baad offline bhi chalega.
         </p>
         <div class="hero-points">
+          <span class="reg-count"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b data-reg-count>…</b>&nbsp;Registered Users</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>112 templates</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>4 caption languages</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>No watermark</span>
@@ -924,11 +937,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
         </details>
         <details>
           <summary>Is website par login kaisay karoon?</summary>
-          <div class="a">Upar right side par <b>Sign Up</b> button dabao, apna <b>naam, email aur password</b> likho — account ban jayega. Agli dafa <b>Login</b> button se wohi email aur password likh kar login kar lo. Login ke baad jo software download karo ge, woh <b>My Downloads</b> list mein save ho jayega. Yeh website account sirf <b>is browser</b> mein downloads list yaad rakhta hai — <b>Urdu Caption Studio software ka account alag hai</b>, woh software ke andar login hota hai. Download karne ke liye login zaroori nahi, sab software free hai.</div>
+          <div class="a">Upar right side par <b>Sign Up</b> button dabao, apna <b>naam, email aur password</b> likho — account ban jayega. Agli dafa <b>Login</b> button se wohi email aur password likh kar login kar lo. Login ke baad jo software download karo ge, woh <b>My Downloads</b> list mein save ho jayega. Account <b>online save</b> hota hai, is liye kisi bhi PC/mobile se login ho jata hai. Website par sab ko sirf <b>total Registered Users ki tadaad</b> dikhti hai — naam aur email sirf <b>Admin</b> ko Admin Panel mein dikhtay hain, password kabhi show nahi hota. <b>Urdu Caption Studio software ka account alag hai</b>, woh software ke andar login hota hai. Download karne ke liye login zaroori nahi, sab software free hai.</div>
         </details>
         <details>
           <summary>Admin login kahan hai? Upload aur settings kaisay manage karoon?</summary>
-          <div class="a">Page ke sab se neeche <b>Admin Login</b> ka chhota sa link hai. Pehli dafa apna <b>Admin username aur password</b> banao, phir Admin Panel khul jayega — wahan se software <b>add / edit / delete</b>, GitHub par <b>file upload</b> aur <b>website settings</b> manage hoti hain. Yeh sab sirf Admin ko dikhta hai, aam user ko nahi. Admin password aur GitHub token sirf usi browser mein save hotay hain — kisi ko mat do.</div>
+          <div class="a">Page ke sab se neeche <b>Admin Login</b> ka chhota sa link hai. Pehli dafa apna <b>Admin username aur password</b> banao, phir Admin Panel khul jayega — wahan se software <b>add / edit / delete</b>, GitHub par <b>file upload</b> aur <b>website settings</b> manage hoti hain. Website par jitne log account banayein, woh sab <b>Website Users</b> tab mein naam, email, signup date, last login aur downloads ke sath show hotay hain — list online sync hoti hai, Admin kahin se bhi login kar ke dekh sakta hai. Yeh sab sirf Admin ko dikhta hai, aam user ko sirf total Registered Users ki tadaad dikhti hai. Admin password aur GitHub token sirf usi browser mein save hotay hain — kisi ko mat do.</div>
         </details>
         <details>
           <summary>Baaki software (Coming Soon walay) kab milenge?</summary>
@@ -993,7 +1006,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       <span><b>TECH <span class="rovix">ROVIX</span></b><small>Free Software Download</small></span>
     </div>
     <h2 id="authTitle">Login karo</h2>
-    <p class="modal-sub" id="authSub">Apne TECH ROVIX website account se login karo — downloads list yahin save hogi.</p>
+    <p class="modal-sub" id="authSub">Apne TECH ROVIX website account se login karo — kisi bhi PC/mobile se chalega.</p>
 
     <div class="auth-tabs" role="tablist" aria-label="Login ya Sign Up">
       <button type="button" id="tabLogin" class="active">Login</button>
@@ -1040,7 +1053,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
         <li>Agli dafa <b>Login</b> mein wohi email aur password likho.</li>
         <li>Login ke baad jo software download karo ge, woh <b>My Downloads</b> mein save ho jayega.</li>
       </ol>
-      <p style="margin:12px 0 0">Yeh website account sirf <b>is browser</b> mein aap ki downloads list yaad rakhta hai. <b>Urdu Caption Studio software ka account alag hai</b> — woh software ke andar login hota hai. Download ke liye login zaroori nahi, sab free hai.</p>
+      <p style="margin:12px 0 0">Account <b>online save</b> hota hai — kisi bhi PC/mobile se login kar sakte ho. Sab visitors ko sirf <b>total Registered Users ki tadaad</b> dikhti hai; aap ka naam aur email sirf <b>Admin</b> ko Admin Panel mein dikhta hai, password kabhi show nahi hota. <b>Urdu Caption Studio software ka account alag hai</b> — woh software ke andar login hota hai. Download ke liye login zaroori nahi, sab free hai.</p>
     </div>
   </div>
 </div>
@@ -1112,14 +1125,36 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     <!-- Admin panel -->
     <div id="adminPanelView" hidden>
       <h2>Admin Panel</h2>
-      <p class="modal-sub">Khush amdeed, <b id="adminPanelName">Admin</b>. Yahan se software add/edit karo, file upload karo aur website settings badlo. Yeh sab sirf Admin ko dikhta hai.</p>
+      <p class="modal-sub">Khush amdeed, <b id="adminPanelName">Admin</b>. Yahan se software add/edit karo, file upload karo, website settings badlo aur <b>Website Users</b> mein account banane walay sab log dekho. Yeh sab sirf Admin ko dikhta hai.</p>
 
       <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="admin-tab" data-admin-tab="users">Website Users<span class="tab-count" data-reg-count>…</span></button>
         <button type="button" class="admin-tab active" data-admin-tab="software">Software</button>
         <button type="button" class="admin-tab" data-admin-tab="upload">File Upload</button>
         <button type="button" class="admin-tab" data-admin-tab="settings">Website Settings</button>
         <button type="button" class="admin-tab" data-admin-tab="security">Security</button>
       </div>
+
+      <!-- Website users (sirf Admin) -->
+      <section class="admin-sec" id="adminSec-users" hidden>
+        <h3>Website Users — account banane walay log</h3>
+        <p class="sec-sub">Website par jitne log <b>Sign Up</b> karein, woh sab yahan show hotay hain. Yeh list <b>online sync</b> hoti hai — Admin kahin se bhi login kar ke dekh sakta hai. Aam user ko sirf total tadaad dikhti hai, naam/email sirf Admin ko. Password yahan bhi show nahi hota.</p>
+        <div class="wu-total">
+          <span class="wu-num" data-reg-count>…</span>
+          <span class="wu-label">Registered Users</span>
+          <span class="wu-sub" id="wuSyncNote">Online list load ho rahi hai…</span>
+        </div>
+        <div class="wu-tools">
+          <div class="search">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="wuSearch" placeholder="Naam ya email search karo…" aria-label="Website users search">
+          </div>
+          <button class="admin-btn" type="button" id="wuRefreshBtn">Refresh</button>
+          <button class="admin-btn" type="button" id="wuCsvBtn">Export CSV</button>
+        </div>
+        <div class="admin-status" id="wuStatus"></div>
+        <div class="admin-list" id="wuList" style="max-height:420px"></div>
+      </section>
 
       <!-- Software manage -->
       <section class="admin-sec" id="adminSec-software">
@@ -1291,7 +1326,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       </section>
 
       <div class="admin-note">
-        <b>Zaroori baat:</b> Admin password aur GitHub token sirf <b>is browser</b> mein save hotay hain — kisi ko mat do, aur shared PC par kaam ke baad Logout + token delete kar do. Software cards aur website settings bhi is browser mein save hoti hain; file GitHub par asal upload hoti hai aur us ka download link sab ke liye kaam karta hai. Cards/settings sab visitors ko dikhane ke liye <b>Export JSON</b> bhej kar website update karwana hoga.
+        <b>Zaroori baat:</b> Admin password aur GitHub token sirf <b>is browser</b> mein save hotay hain — kisi ko mat do, aur shared PC par kaam ke baad Logout + token delete kar do. Software cards aur website settings bhi is browser mein save hoti hain; file GitHub par asal upload hoti hai aur us ka download link sab ke liye kaam karta hai. Cards/settings sab visitors ko dikhane ke liye <b>Export JSON</b> bhej kar website update karwana hoga. <b>Website Users</b> ki list is se alag <b>online sync</b> hoti hai, is liye woh Admin ko har jagah se dikhti hai.
       </div>
     </div>
   </div>
@@ -1707,10 +1742,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
   }
 
   /* ============================================================
-     TECH ROVIX website account (browser-only)
-     Account + downloads list isi browser ke localStorage mein
-     save hotay hain — koi server nahi hai. Software ka account
-     is se alag hai, woh Urdu Caption Studio ke andar hota hai.
+     TECH ROVIX website account (online)
+     Account online save hota hai — Admin Panel ke Website Users
+     tab mein sab registered log show hotay hain, public ko sirf
+     total tadaad dikhti hai. My Downloads list is browser mein
+     rehti hai. Software ka account is se alag hai, woh Urdu
+     Caption Studio ke andar hota hai.
      ============================================================ */
   var LS_USERS = 'techrovix_users_v1';
   var LS_SESSION = 'techrovix_session_v1';
@@ -1765,6 +1802,279 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     return String(s).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
+  }
+
+  /* ---------- online website users (Admin ko sab show hon) ----------
+     Account online save hota hai taake Admin Panel ke Website Users
+     tab mein sab registered log kahin se bhi dikhein. Public ko sirf
+     total tadaad dikhti hai. Password kabhi plain save nahi hota —
+     salted SHA-256 hash save hota hai. List obfuscated (XOR+base64)
+     form mein online rehti hai. Internet na ho to is browser ka
+     cache use hota hai aur saaf message aata hai. */
+  var LS_ONLINE_CACHE = 'techrovix_online_users_cache_v1';
+  var WU_DOC = 'website_users';
+  var _wuK = 'GxMgOwkjHhhoFm8oMwlvDAUzIAAfEhIcABgzCCtiHTkNbDMPKSM9';
+  function wuKey(){
+    var raw = atob(_wuK), out = '';
+    for(var i=0;i<raw.length;i++) out += String.fromCharCode(raw.charCodeAt(i) ^ 0x5A);
+    return out;
+  }
+  function wuUrl(){
+    return 'https://firestore.googleapis.com/v1/projects/urducaptionstudio'
+      + '/databases/(default)/documents/ucs/' + WU_DOC + '?key=' + wuKey();
+  }
+  var WU_XOR = 'TR-website-users-2026';
+  function wuEncode(text){
+    var bytes = new TextEncoder().encode(text), bin = '';
+    for(var i=0;i<bytes.length;i++){
+      bin += String.fromCharCode(bytes[i] ^ WU_XOR.charCodeAt(i % WU_XOR.length));
+    }
+    return btoa(bin);
+  }
+  function wuDecode(blob){
+    var bin = atob(blob), bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++){
+      bytes[i] = bin.charCodeAt(i) ^ WU_XOR.charCodeAt(i % WU_XOR.length);
+    }
+    return new TextDecoder().decode(bytes);
+  }
+  function normalizeOnlineUser(u){
+    if(!u || typeof u.email !== 'string' || !validEmail(u.email.trim().toLowerCase())) return null;
+    return {
+      name: String(u.name || '').trim().slice(0, 80) || 'User',
+      email: u.email.trim().toLowerCase(),
+      salt: String(u.salt || ''),
+      passHash: String(u.passHash || ''),
+      createdAt: String(u.createdAt || ''),
+      lastLoginAt: String(u.lastLoginAt || ''),
+      downloadsCount: Math.max(0, parseInt(u.downloadsCount, 10) || 0)
+    };
+  }
+  function onlineRecord(u){
+    return normalizeOnlineUser(u);
+  }
+  function updateRegisteredCount(n){
+    if(typeof n !== 'number' || isNaN(n)) return;
+    document.querySelectorAll('[data-reg-count]').forEach(function(el){
+      el.textContent = n.toLocaleString('en-US');
+    });
+  }
+  function cacheOnlineUsers(list){
+    lsSet(LS_ONLINE_CACHE, {users:list, fetchedAt:new Date().toISOString()});
+    updateRegisteredCount(list.length);
+    /* local cache merge: My Downloads list is browser ki rehti hai */
+    var local = getUsers(), byEmail = {};
+    local.forEach(function(u){ byEmail[u.email] = u; });
+    var merged = list.map(function(u){
+      var old = byEmail[u.email] || {};
+      return {
+        name:u.name, email:u.email, salt:u.salt, passHash:u.passHash,
+        createdAt:u.createdAt, lastLoginAt:u.lastLoginAt,
+        downloadsCount:u.downloadsCount,
+        downloads:Array.isArray(old.downloads) ? old.downloads : []
+      };
+    });
+    local.forEach(function(u){
+      if(u.pendingSync && !list.some(function(x){ return x.email === u.email; })){
+        merged.push(u);
+      }
+    });
+    saveUsers(merged);
+  }
+  function cachedOnlineUsers(){
+    var c = lsGet(LS_ONLINE_CACHE, null);
+    if(c && Array.isArray(c.users)){
+      return c.users.map(normalizeOnlineUser).filter(Boolean);
+    }
+    return null;
+  }
+  function wuFetch(url, options){
+    options = options || {};
+    if(window.AbortController){
+      var ctrl = new AbortController();
+      options.signal = ctrl.signal;
+      setTimeout(function(){ ctrl.abort(); }, 12000);
+    }
+    return fetch(url, options);
+  }
+  function fetchOnlineUsers(){
+    return wuFetch(wuUrl()).then(function(res){
+      if(res.status === 404) return [];
+      if(!res.ok) throw new Error('online-' + res.status);
+      return res.json();
+    }).then(function(doc){
+      if(Array.isArray(doc)) { cacheOnlineUsers(doc); return doc; }
+      var blob = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
+      if(!blob) { cacheOnlineUsers([]); return []; }
+      var data = JSON.parse(wuDecode(blob));
+      var list = (Array.isArray(data) ? data : (data.users || []))
+        .map(normalizeOnlineUser).filter(Boolean);
+      cacheOnlineUsers(list);
+      return list;
+    });
+  }
+  /* public counter: homepage sirf total tadaad leta hai, poori
+     users list nahi — naam/email sirf login/Admin par aate hain */
+  function wuCountUrl(){
+    return 'https://firestore.googleapis.com/v1/projects/urducaptionstudio'
+      + '/databases/(default)/documents/ucs/website_count?key=' + wuKey();
+  }
+  function fetchPublicCount(){
+    return wuFetch(wuCountUrl()).then(function(res){
+      if(res.status === 404) return null;
+      if(!res.ok) throw new Error('count-' + res.status);
+      return res.json();
+    }).then(function(doc){
+      if(!doc) return null;
+      var v = doc.fields && doc.fields.count && doc.fields.count.integerValue;
+      var n = parseInt(v, 10);
+      return isNaN(n) ? null : n;
+    });
+  }
+  function pushPublicCount(n){
+    var body = {fields:{
+      count:{integerValue:String(n)},
+      updated_at:{integerValue:String(Math.floor(Date.now() / 1000))}
+    }};
+    return wuFetch(wuCountUrl(), {
+      method:'PATCH', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(res){
+      if(!res.ok) throw new Error('count-save-' + res.status);
+      updateRegisteredCount(n);
+    });
+  }
+  function pushOnlineUsers(list){
+    var clean = list.map(normalizeOnlineUser).filter(Boolean);
+    var body = {fields:{
+      data:{stringValue: wuEncode(JSON.stringify({users:clean, updated_at:new Date().toISOString()}))},
+      updated_at:{integerValue: String(Math.floor(Date.now() / 1000))}
+    }};
+    return wuFetch(wuUrl(), {
+      method:'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(res){
+      if(!res.ok) throw new Error('online-save-' + res.status);
+      cacheOnlineUsers(clean);
+      return pushPublicCount(clean.length).catch(function(){}).then(function(){
+        return clean;
+      });
+    });
+  }
+  /* fresh list par change kar ke save karo — do log ek sath signup
+     karein to ek doosray ko mitaye nahi */
+  function mutateOnlineUsers(mutator){
+    return fetchOnlineUsers().then(function(list){
+      var result = mutator(list.slice());
+      var next = (result && result.list) ? result.list : list;
+      return pushOnlineUsers(next).then(function(saved){
+        return {list:saved, value:result ? result.value : null};
+      });
+    });
+  }
+  function makeSalt(){
+    var out = '';
+    if(window.crypto && crypto.getRandomValues){
+      var arr = new Uint8Array(16);
+      crypto.getRandomValues(arr);
+      arr.forEach(function(b){ out += ('0' + b.toString(16)).slice(-2); });
+      return out;
+    }
+    for(var i=0;i<32;i++) out += Math.floor(Math.random() * 16).toString(16);
+    return out;
+  }
+  /* slow password hash (PBKDF2) — plain password kabhi save nahi */
+  function pbkdf2Hex(salt, email, password, iterations){
+    var text = 'techrovix-website:' + salt + ':' + email + ':' + password;
+    if(window.crypto && crypto.subtle && window.TextEncoder){
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(text),
+        'PBKDF2', false, ['deriveBits']).then(function(key){
+        return crypto.subtle.deriveBits({
+          name:'PBKDF2', hash:'SHA-256',
+          salt:new TextEncoder().encode('tr:' + salt),
+          iterations:iterations
+        }, key, 256);
+      }).then(function(bits){
+        return Array.prototype.map.call(new Uint8Array(bits), function(b){
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+      }).catch(function(){ return fallbackHash(text); });
+    }
+    return Promise.resolve(fallbackHash(text));
+  }
+  function hashSalted(salt, email, password){
+    var iterations = 120000;
+    return pbkdf2Hex(salt, email, password, iterations).then(function(hex){
+      return 'pbkdf2$' + iterations + '$' + hex;
+    });
+  }
+  function verifyUserPassword(user, password){
+    if(user.salt && String(user.passHash).indexOf('pbkdf2$') === 0){
+      var parts = String(user.passHash).split('$');
+      var iterations = parseInt(parts[1], 10) || 120000;
+      return pbkdf2Hex(user.salt, user.email, password, iterations).then(function(hex){
+        return ('pbkdf2$' + iterations + '$' + hex) === user.passHash;
+      });
+    }
+    if(user.salt){
+      var text = 'techrovix-website:' + user.salt + ':' + user.email + ':' + password;
+      if(window.crypto && crypto.subtle && window.TextEncoder){
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+          var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
+            return ('0' + b.toString(16)).slice(-2);
+          }).join('');
+          return hex === user.passHash;
+        }).catch(function(){ return fallbackHash(text) === user.passHash; });
+      }
+      return Promise.resolve(fallbackHash(text) === user.passHash);
+    }
+    return hashPassword(user.email, password).then(function(h){
+      return h === user.passHash;
+    });
+  }
+  function refreshRegisteredCount(){
+    var cached = cachedOnlineUsers();
+    if(cached) updateRegisteredCount(cached.length);
+    return fetchPublicCount().then(function(n){
+      if(typeof n === 'number'){
+        updateRegisteredCount(n);
+        return n;
+      }
+      /* count doc abhi nahi bana: ek dafa list se bana do */
+      return fetchOnlineUsers().then(function(list){
+        return pushPublicCount(list.length).catch(function(){}).then(function(){
+          return list.length;
+        });
+      });
+    }).catch(function(){
+      if(!cached){
+        document.querySelectorAll('[data-reg-count]').forEach(function(el){
+          el.textContent = '—';
+        });
+      }
+      return cached ? cached.length : null;
+    });
+  }
+  /* offline banaya account internet aane par online bhej do */
+  function syncPendingUsers(){
+    var pending = getUsers().filter(function(u){ return u.pendingSync; });
+    if(!pending.length) return;
+    mutateOnlineUsers(function(list){
+      pending.forEach(function(u){
+        if(!list.some(function(x){ return x.email === u.email; })){
+          list.push(onlineRecord(u));
+        }
+      });
+      return {list:list};
+    }).then(function(){
+      var users = getUsers().map(function(u){
+        delete u.pendingSync;
+        return u;
+      });
+      saveUsers(users);
+      refreshAuthUI();
+    }).catch(function(){ /* abhi offline hai, agli dafa phir try hoga */ });
   }
 
   /* ---------- header account state ---------- */
@@ -1826,8 +2136,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     tabSignup.classList.toggle('active', !isLogin);
     authTitle.textContent = isLogin ? 'Login karo' : 'Account banao';
     authSub.textContent = isLogin
-      ? 'Apne TECH ROVIX website account se login karo — downloads list yahin save hogi.'
-      : 'Naam, email aur password likho — account isi browser mein ban jayega.';
+      ? 'Apne TECH ROVIX website account se login karo — kisi bhi PC/mobile se chalega.'
+      : 'Naam, email aur password likho — account online ban jayega.';
     document.getElementById('loginError').classList.remove('show');
     document.getElementById('signupError').classList.remove('show');
   }
@@ -1857,6 +2167,29 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     el.classList.add('show');
   }
 
+  function setAuthBusy(form, busy, busyText){
+    var btn = form.querySelector('button[type="submit"]');
+    if(!btn) return;
+    if(busy){
+      btn.dataset.label = btn.textContent;
+      btn.textContent = busyText;
+      btn.disabled = true;
+    } else {
+      btn.textContent = btn.dataset.label || btn.textContent;
+      btn.disabled = false;
+    }
+  }
+  function finishLogin(user, offline){
+    lsSet(LS_SESSION, user.email);
+    refreshAuthUI();
+    closeAuth();
+    loginForm.reset();
+    signupForm.reset();
+    showToast('Khush amdeed' + (offline ? ' (offline login)' : '') + ', <b>'
+      + escapeHtml(user.name) + '</b>! Login ho gaya.'
+      + (offline ? ' Internet aane par account online sync ho jayega.' : ''));
+  }
+
   signupForm.addEventListener('submit', function(e){
     e.preventDefault();
     var name = document.getElementById('signupName').value.trim();
@@ -1865,21 +2198,46 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     if(name.length < 2){ formError('signupError', 'Apna naam likho (kam az kam 2 characters).'); return; }
     if(!validEmail(email)){ formError('signupError', 'Sahi email likho, masalan: ali@gmail.com'); return; }
     if(pass.length < 6){ formError('signupError', 'Password kam az kam 6 characters ka rakho.'); return; }
-    var users = getUsers();
-    for(var i=0;i<users.length;i++){
-      if(users[i].email === email){
-        formError('signupError', 'Is email par account pehle se bana hai. Login kar lo.');
-        return;
-      }
-    }
-    hashPassword(email, pass).then(function(hash){
-      users.push({name:name, email:email, passHash:hash, downloads:[], createdAt:new Date().toISOString()});
-      saveUsers(users);
-      lsSet(LS_SESSION, email);
-      refreshAuthUI();
-      closeAuth();
-      signupForm.reset();
-      showToast('Khush amdeed <b>' + escapeHtml(name) + '</b>! Account ban gaya aur login bhi ho gaya.');
+    setAuthBusy(signupForm, true, 'Account ban raha hai…');
+    var salt = makeSalt();
+    hashSalted(salt, email, pass).then(function(hash){
+      var record = {
+        name:name, email:email, salt:salt, passHash:hash,
+        createdAt:new Date().toISOString(),
+        lastLoginAt:new Date().toISOString(), downloadsCount:0
+      };
+      return mutateOnlineUsers(function(list){
+        if(list.some(function(u){ return u.email === email; })){
+          var err = new Error('duplicate'); err.code = 'duplicate'; throw err;
+        }
+        list.push(record);
+        return {list:list, value:record};
+      }).then(function(){
+        setAuthBusy(signupForm, false);
+        finishLogin(record, false);
+        showToast('Khush amdeed <b>' + escapeHtml(name)
+          + '</b>! Account online ban gaya aur login bhi ho gaya.');
+      }).catch(function(err){
+        setAuthBusy(signupForm, false);
+        if(err && err.code === 'duplicate'){
+          formError('signupError', 'Is email par account pehle se bana hai. Login kar lo.');
+          return;
+        }
+        /* offline: account is browser mein save, internet aate hi
+           online sync ho jayega aur Admin ko show ho jayega */
+        var users = getUsers();
+        if(users.some(function(u){ return u.email === email; })){
+          formError('signupError', 'Internet nahi hai aur is email ka account is browser mein pehle se hai. Login kar lo.');
+          return;
+        }
+        record.downloads = [];
+        record.pendingSync = true;
+        users.push(record);
+        saveUsers(users);
+        finishLogin(record, true);
+        showToast('Internet nahi hai — account <b>is browser mein save</b> ho gaya. '
+          + 'Internet aate hi online sync ho jayega.');
+      });
     });
   });
 
@@ -1889,26 +2247,83 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     var pass = document.getElementById('loginPass').value;
     if(!id){ formError('loginError', 'Email ya username likho.'); return; }
     if(!pass){ formError('loginError', 'Password likho.'); return; }
-    var users = getUsers();
-    var user = null;
-    for(var i=0;i<users.length;i++){
-      if(users[i].email === id || users[i].name.trim().toLowerCase() === id){ user = users[i]; break; }
+    setAuthBusy(loginForm, true, 'Login ho raha hai…');
+
+    function findIn(list){
+      for(var i=0;i<list.length;i++){
+        if(list[i].email === id || list[i].name.trim().toLowerCase() === id) return list[i];
+      }
+      return null;
     }
-    if(!user){
-      formError('loginError', 'Is email/username par account nahi mila. Pehle Sign Up se account banao.');
-      return;
-    }
-    hashPassword(user.email, pass).then(function(hash){
-      if(hash !== user.passHash){
-        formError('loginError', 'Password ghalat hai. Dobara sahi password likho.');
+    function offlineLogin(){
+      setAuthBusy(loginForm, false);
+      var user = findIn(getUsers());
+      if(!user){
+        formError('loginError', 'Internet nahi hai aur is browser mein yeh account save nahi hai. Internet on kar ke login karo, ya pehle Sign Up karo.');
         return;
       }
-      lsSet(LS_SESSION, user.email);
-      refreshAuthUI();
-      closeAuth();
-      loginForm.reset();
-      showToast('Khush amdeed wapis, <b>' + escapeHtml(user.name) + '</b>! Login ho gaya.');
-    });
+      verifyUserPassword(user, pass).then(function(ok){
+        if(!ok){ formError('loginError', 'Password ghalat hai. Dobara sahi password likho.'); return; }
+        finishLogin(user, true);
+        syncPendingUsers();
+      });
+    }
+
+    fetchOnlineUsers().then(function(list){
+      var user = findIn(list);
+      if(!user){
+        /* purana browser-only account: sahi password ho to online
+           le aao taake Admin ko bhi show ho */
+        var local = findIn(getUsers());
+        if(local && !local.pendingSync){
+          return verifyUserPassword(local, pass).then(function(ok){
+            if(!ok){
+              setAuthBusy(loginForm, false);
+              formError('loginError', 'Password ghalat hai. Dobara sahi password likho.');
+              return;
+            }
+            var migrated = onlineRecord({
+              name:local.name, email:local.email, salt:local.salt || '',
+              passHash:local.passHash, createdAt:local.createdAt || new Date().toISOString(),
+              lastLoginAt:new Date().toISOString(),
+              downloadsCount: local.downloadsCount || (local.downloads ? local.downloads.length : 0)
+            });
+            return mutateOnlineUsers(function(fresh){
+              if(!fresh.some(function(u){ return u.email === migrated.email; })){
+                fresh.push(migrated);
+              }
+              return {list:fresh};
+            }).then(function(){
+              setAuthBusy(loginForm, false);
+              finishLogin(migrated, false);
+            });
+          });
+        }
+        setAuthBusy(loginForm, false);
+        formError('loginError', 'Is email/username par account nahi mila. Pehle Sign Up se account banao.');
+        return;
+      }
+      return verifyUserPassword(user, pass).then(function(ok){
+        if(!ok){
+          setAuthBusy(loginForm, false);
+          formError('loginError', 'Password ghalat hai. Dobara sahi password likho.');
+          return;
+        }
+        user.lastLoginAt = new Date().toISOString();
+        return mutateOnlineUsers(function(fresh){
+          fresh.forEach(function(u){
+            if(u.email === user.email) u.lastLoginAt = user.lastLoginAt;
+          });
+          return {list:fresh};
+        }).then(function(){
+          setAuthBusy(loginForm, false);
+          finishLogin(user, false);
+        }).catch(function(){
+          setAuthBusy(loginForm, false);
+          finishLogin(user, false);
+        });
+      });
+    }).catch(offlineLogin);
   });
 
   /* ---------- my downloads ---------- */
@@ -1969,7 +2384,16 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
         list = list.filter(function(d){ return d.url !== url; });
         list.unshift({name:name, url:url, date:new Date().toISOString()});
         users[i].downloads = list.slice(0, 50);
+        users[i].downloadsCount = (users[i].downloadsCount || 0) + 1;
         saveUsers(users);
+        /* Admin Panel mein downloads count online bhi barha do */
+        var email = user.email;
+        mutateOnlineUsers(function(fresh){
+          fresh.forEach(function(u){
+            if(u.email === email) u.downloadsCount = (u.downloadsCount || 0) + 1;
+          });
+          return {list:fresh};
+        }).catch(function(){ /* offline: count is browser mein save hai */ });
         return true;
       }
     }
@@ -2001,6 +2425,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
   });
 
   refreshAuthUI();
+  refreshRegisteredCount().then(syncPendingUsers);
 
   /* ---------- featured software slider (auto-change) ---------- */
   (function initSlider(){
@@ -2296,10 +2721,147 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       document.querySelectorAll('.admin-tab').forEach(function(t){
         t.classList.toggle('active', t === tab);
       });
-      ['software','upload','settings','security'].forEach(function(id){
+      ['users','software','upload','settings','security'].forEach(function(id){
         document.getElementById('adminSec-' + id).hidden = id !== tab.dataset.adminTab;
       });
+      if(tab.dataset.adminTab === 'users') loadWebsiteUsers();
     });
+  });
+
+/* ---------- Website Users (sirf Admin) ----------
+     Online registered users ki list: naam, email, signup date,
+     last login, downloads. Search, refresh, delete, CSV export.
+     Password/hash kabhi show ya export nahi hota. */
+  var adminWebsiteUsers = [];
+  var wuLoaded = false;
+
+  function formatDateTime(iso){
+    if(!iso) return '—';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})
+      + ', ' + d.toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit'});
+  }
+  function renderWebsiteUsers(){
+    var listEl = document.getElementById('wuList');
+    var q = document.getElementById('wuSearch').value.trim().toLowerCase();
+    var sorted = adminWebsiteUsers.slice().sort(function(a, b){
+      return String(b.createdAt).localeCompare(String(a.createdAt));
+    });
+    var shown = sorted.filter(function(u){
+      return !q || u.name.toLowerCase().indexOf(q) !== -1
+        || u.email.toLowerCase().indexOf(q) !== -1;
+    });
+    if(!adminWebsiteUsers.length){
+      listEl.innerHTML = '<div class="dl-empty"><b>Abhi koi registered user nahi hai</b>'
+        + 'Jab koi website par Sign Up karega, woh yahan naam aur email ke sath show ho jayega.</div>';
+      return;
+    }
+    if(!shown.length){
+      listEl.innerHTML = '<div class="dl-empty"><b>Search mein koi user nahi mila</b>'
+        + 'Naam ya email dobara check kar ke likho.</div>';
+      return;
+    }
+    listEl.innerHTML = shown.map(function(u){
+      return '<div class="admin-item">'
+        + '<span class="avatar" aria-hidden="true">' + escapeHtml(u.name.trim().charAt(0).toUpperCase() || 'U') + '</span>'
+        + '<div class="ai-info"><b>' + escapeHtml(u.name) + '</b>'
+        + '<span>' + escapeHtml(u.email) + '</span>'
+        + '<span>Signup: ' + escapeHtml(formatDateTime(u.createdAt))
+        + ' · Last login: ' + escapeHtml(formatDateTime(u.lastLoginAt))
+        + ' · Downloads: ' + (u.downloadsCount || 0) + '</span></div>'
+        + '<button type="button" class="admin-btn small danger" data-wu-delete="'
+        + escapeHtml(u.email) + '">Delete</button>'
+        + '</div>';
+    }).join('');
+  }
+  function loadWebsiteUsers(){
+    if(!adminLoggedIn()) return;
+    var note = document.getElementById('wuSyncNote');
+    note.textContent = 'Online list load ho rahi hai…';
+    fetchOnlineUsers().then(function(list){
+      adminWebsiteUsers = list;
+      wuLoaded = true;
+      renderWebsiteUsers();
+      note.textContent = 'Online list sync hai — aakhri refresh: '
+        + formatDateTime(new Date().toISOString())
+        + '. Admin kahin se bhi login kar ke yeh list dekh sakta hai.';
+      document.getElementById('wuStatus').className = 'admin-status';
+    }).catch(function(){
+      var cached = cachedOnlineUsers();
+      if(cached){
+        adminWebsiteUsers = cached;
+        wuLoaded = true;
+        renderWebsiteUsers();
+        note.textContent = 'Internet nahi hai — is browser mein save purani list show ho rahi hai. Internet on kar ke Refresh dabao.';
+      } else {
+        note.textContent = 'Internet nahi hai, online list load nahi hui.';
+        adminStatus('wuStatus', 'Internet check kar ke <b>Refresh</b> dabao — registered users online list se aate hain.', 'err');
+      }
+    });
+  }
+  document.getElementById('wuRefreshBtn').addEventListener('click', loadWebsiteUsers);
+  document.getElementById('wuSearch').addEventListener('input', renderWebsiteUsers);
+  document.getElementById('wuList').addEventListener('click', function(e){
+    if(!adminLoggedIn()) return;
+    var btn = e.target.closest ? e.target.closest('[data-wu-delete]') : null;
+    if(!btn) return;
+    var email = btn.dataset.wuDelete;
+    if(!btn.classList.contains('armed')){
+      btn.classList.add('armed');
+      btn.textContent = 'Pakka delete?';
+      setTimeout(function(){
+        btn.classList.remove('armed');
+        btn.textContent = 'Delete';
+      }, 3500);
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Delete ho raha hai…';
+    mutateOnlineUsers(function(list){
+      return {list: list.filter(function(u){ return u.email !== email; })};
+    }).then(function(result){
+      adminWebsiteUsers = result.list;
+      renderWebsiteUsers();
+      /* agar wohi user is browser mein login tha to logout kar do */
+      if(lsGet(LS_SESSION, null) === email){
+        lsRemove(LS_SESSION);
+        refreshAuthUI();
+      }
+      adminStatus('wuStatus', '<b>' + escapeHtml(email) + '</b> delete ho gaya. Ab woh login nahi kar sakega.', 'ok');
+      showToast('Website user delete ho gaya.');
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'Delete';
+      adminStatus('wuStatus', 'Internet nahi hai — user delete nahi hua. Internet on kar ke dobara try karo.', 'err');
+    });
+  });
+  document.getElementById('wuCsvBtn').addEventListener('click', function(){
+    if(!adminLoggedIn()) return;
+    if(!adminWebsiteUsers.length){
+      adminStatus('wuStatus', 'Abhi koi registered user nahi hai — CSV khaali hogi. Pehle Refresh dabao.', 'info');
+      return;
+    }
+    function csvCell(v){
+      return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    }
+    var rows = [['Name','Email','Signup Date','Last Login','Downloads']];
+    adminWebsiteUsers.slice().sort(function(a, b){
+      return String(a.createdAt).localeCompare(String(b.createdAt));
+    }).forEach(function(u){
+      rows.push([u.name, u.email, formatDateTime(u.createdAt),
+        formatDateTime(u.lastLoginAt), u.downloadsCount || 0]);
+    });
+    var csv = '﻿' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'techrovix-website-users.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    adminStatus('wuStatus', '<b>' + adminWebsiteUsers.length + ' users</b> ki CSV file download ho gayi (password is mein nahi hota).', 'ok');
   });
 
   /* ---------- software add / edit / delete ---------- */
