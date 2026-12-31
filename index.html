@@ -445,6 +445,14 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
 .admin-note b{color:var(--amber)}
 .token-steps{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.9rem;line-height:1.65}
 .token-steps b{color:var(--text)}
+.verify-box{background:var(--bg2);border:1px solid rgba(244,183,64,.45);border-radius:16px;padding:18px;margin-bottom:20px}
+.verify-box .field{margin-bottom:12px}
+.verify-box .admin-status{margin-top:12px}
+.lock-note{display:flex;gap:9px;align-items:flex-start;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.4);color:#ffb3ba;border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:600;margin-bottom:18px;line-height:1.55}
+.lock-note svg{flex:0 0 auto;margin-top:2px}
+.lock-note.unlocked{background:rgba(46,230,168,.1);border-color:rgba(46,230,168,.45);color:#b9f5dd}
+.field input:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5;cursor:not-allowed}
 
 /* ---------- website users (Admin) / registered count ---------- */
 .reg-count b{color:var(--mint);font-size:1.02em}
@@ -941,7 +949,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
         </details>
         <details>
           <summary>Admin login kahan hai? Upload aur settings kaisay manage karoon?</summary>
-          <div class="a">Page ke sab se neeche <b>Admin Login</b> ka chhota sa link hai. Pehli dafa apna <b>Admin username aur password</b> banao, phir Admin Panel khul jayega — wahan se software <b>add / edit / delete</b>, GitHub par <b>file upload</b> aur <b>website settings</b> manage hoti hain. Website par jitne log account banayein, woh sab <b>Website Users</b> tab mein naam, email, signup date, last login aur downloads ke sath show hotay hain — list online sync hoti hai, Admin kahin se bhi login kar ke dekh sakta hai. Yeh sab sirf Admin ko dikhta hai, aam user ko sirf total Registered Users ki tadaad dikhti hai. Admin password aur GitHub token sirf usi browser mein save hotay hain — kisi ko mat do.</div>
+          <div class="a">Page ke sab se neeche <b>Admin Login</b> ka chhota sa link hai — yeh <b>sirf website owner</b> ke liye hai, aam visitor ko Admin access nahi milta. Admin Panel tabhi khulta hai jab pehle <b>GitHub owner token</b> verify ho (website repository par write/admin permission wala) aur phir <b>Admin password</b> sahi likha jaye — token na ho ya ghalat ho to panel band rehta hai. Panel mein software <b>add / edit / delete</b>, GitHub par <b>file upload</b>, <b>website settings</b> aur <b>Website Users</b> ki list manage hoti hai. Yeh sab sirf Admin ko dikhta hai, aam user ko sirf total Registered Users ki tadaad dikhti hai. Admin password aur GitHub token kisi ko mat do, chat mein kabhi mat bhejo.</div>
         </details>
         <details>
           <summary>Baaki software (Coming Soon walay) kab milenge?</summary>
@@ -1081,44 +1089,68 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       <span><b>TECH <span class="rovix">ROVIX</span></b><small>Admin Panel</small></span>
     </div>
 
-    <!-- Admin setup / login -->
+    <!-- Admin login (sirf owner — GitHub token verification lazmi) -->
     <div id="adminAuthView">
       <h2 id="adminTitle">Admin Login</h2>
-      <p class="modal-sub" id="adminAuthSub">Yeh hissa sirf Admin ke liye hai. Aam user ko upload aur settings nahi milti.</p>
+      <p class="modal-sub" id="adminAuthSub">Yeh hissa sirf website owner (Admin) ke liye hai. Aam visitor ko Admin access nahi milta — upload aur settings sirf owner ke paas hain.</p>
+
+      <div class="verify-box">
+        <div class="field">
+          <label for="adminVerifyToken">1. GitHub owner token (lazmi)</label>
+          <input type="password" id="adminVerifyToken" autocomplete="off" placeholder="Owner ka GitHub token yahan paste karo">
+          <div class="hint">Token wohi chale ga jis ko website repository <b>urdu-caption-studio.github.io</b> par write/admin permission ho. Token chat mein kabhi mat bhejo, kisi ko mat do.</div>
+        </div>
+        <button class="admin-btn primary" type="button" id="adminVerifyBtn">Token verify karo</button>
+        <div class="admin-status" id="adminVerifyStatus" role="alert"></div>
+      </div>
+
+      <div class="lock-note" id="adminLockNote">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span id="adminLockText">Pehle oopar owner token verify karo. Token verify honay se pehle neeche wala form band hai aur Admin Panel nahi khulega.</span>
+      </div>
 
       <form id="adminSetupForm" novalidate hidden>
         <div class="form-error" id="adminSetupError" role="alert"></div>
         <div class="field">
-          <label for="adminSetupUser">Admin username banao</label>
-          <input type="text" id="adminSetupUser" autocomplete="username" placeholder="masalan: yaseen">
+          <label for="adminSetupUser">2. Owner Admin username set karo</label>
+          <input type="text" id="adminSetupUser" autocomplete="username" placeholder="masalan: yaseen" disabled>
         </div>
         <div class="field">
-          <label for="adminSetupPass">Admin password banao</label>
-          <input type="password" id="adminSetupPass" autocomplete="new-password" placeholder="Kam az kam 6 characters">
-          <div class="hint">Yeh password yaad rakhna — Admin Panel isi se khulega. Kisi ko mat batana.</div>
+          <label for="adminSetupPass">Owner Admin password set karo</label>
+          <input type="password" id="adminSetupPass" autocomplete="new-password" placeholder="Kam az kam 6 characters" disabled>
+          <div class="hint">Yeh option sirf token verify honay ke baad owner ke liye khulta hai. Password yaad rakhna, kisi ko mat batana.</div>
         </div>
         <div class="field">
           <label for="adminSetupPass2">Password dobara likho</label>
-          <input type="password" id="adminSetupPass2" autocomplete="new-password" placeholder="Wohi password dobara">
+          <input type="password" id="adminSetupPass2" autocomplete="new-password" placeholder="Wohi password dobara" disabled>
         </div>
-        <button class="btn btn-pc modal-submit" type="submit">Admin account banao</button>
+        <button class="btn btn-pc modal-submit" type="submit" id="adminSetupBtn" disabled>Owner password set kar ke Panel kholo</button>
       </form>
 
       <form id="adminLoginForm" novalidate hidden>
         <div class="form-error" id="adminLoginError" role="alert"></div>
         <div class="field">
-          <label for="adminLoginUser">Admin username</label>
-          <input type="text" id="adminLoginUser" autocomplete="username" placeholder="Admin username likho">
+          <label for="adminLoginUser">2. Admin username</label>
+          <input type="text" id="adminLoginUser" autocomplete="username" placeholder="Admin username likho" disabled>
         </div>
         <div class="field">
           <label for="adminLoginPass">Admin password</label>
-          <input type="password" id="adminLoginPass" autocomplete="current-password" placeholder="Admin password likho">
+          <input type="password" id="adminLoginPass" autocomplete="current-password" placeholder="Admin password likho" disabled>
         </div>
-        <button class="btn btn-pc modal-submit" type="submit">Admin Panel kholo</button>
+        <button class="btn btn-pc modal-submit" type="submit" id="adminLoginSubmitBtn" disabled>Admin Panel kholo</button>
       </form>
 
       <div class="auth-note">
-        Admin password sirf <b>is browser</b> mein save hota hai, website par kahin show nahi hota. Doosray PC/mobile par Admin Panel use karna ho to wahan pehli dafa dobara Admin username/password banana hoga.
+        <b>Har Admin login par dono cheezain lazmi hain:</b> pehle GitHub owner token verify hoga, phir Admin password check hoga. Token na ho, ghalat ho ya us ko website repository ki permission na ho to Admin Panel <b>nahi khulega</b>.
+        <p style="margin:12px 0 0"><b style="color:var(--text)">Owner token kaisay banayein? (free hai, ek dafa ka kaam)</b></p>
+        <ol class="token-steps">
+          <li>GitHub par <b>urdu-caption-studio</b> account se login karo.</li>
+          <li>Upar right profile photo → <b>Settings</b> → neeche <b>Developer settings</b>.</li>
+          <li><b>Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+          <li>Repository access mein <b>Only select repositories</b> kar ke <b>urdu-caption-studio.github.io</b> aur <b>urdu-caption-studio</b> dono chuno.</li>
+          <li>Permissions mein <b>Contents: Read and write</b> do, phir token generate kar ke oopar paste kar do.</li>
+        </ol>
+        <p style="margin:10px 0 0">Admin password sirf <b>is browser</b> mein save hota hai; token browser mein save nahi hota, sirf is session mein rehta hai. Doosray PC/mobile par bhi pehle token verify karna hoga, tab hi owner password set ho sakega.</p>
       </div>
     </div>
 
@@ -1234,7 +1266,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
           <div class="hint" id="ghTokenState">Token save nahi hai.</div>
         </div>
         <div class="admin-actions">
-          <button class="admin-btn primary" type="button" id="ghTokenSave">Token save karo</button>
+          <button class="admin-btn primary" type="button" id="ghTokenSave">Token is session ke liye rakho</button>
           <button class="admin-btn danger" type="button" id="ghTokenClear">Token delete karo</button>
         </div>
 
@@ -1244,7 +1276,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
             <li>GitHub par <b>urdu-caption-studio</b> account se login karo.</li>
             <li>Upar right profile photo → <b>Settings</b> → neeche <b>Developer settings</b>.</li>
             <li><b>Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
-            <li>Repository access mein sirf <b>urdu-caption-studio/urdu-caption-studio</b> chuno.</li>
+            <li>Repository access mein <b>urdu-caption-studio.github.io</b> aur <b>urdu-caption-studio</b> dono chuno (pehli Admin login ke liye, doosri file upload ke liye).</li>
             <li>Permissions mein <b>Contents: Read and write</b> do, phir token generate kar ke yahan paste kar do.</li>
           </ol>
           <p style="margin:10px 0 0">Token kisi ko mat do — jis ke paas token hoga woh aap ke GitHub par file upload kar sakega.</p>
@@ -1326,7 +1358,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       </section>
 
       <div class="admin-note">
-        <b>Zaroori baat:</b> Admin password aur GitHub token sirf <b>is browser</b> mein save hotay hain — kisi ko mat do, aur shared PC par kaam ke baad Logout + token delete kar do. Software cards aur website settings bhi is browser mein save hoti hain; file GitHub par asal upload hoti hai aur us ka download link sab ke liye kaam karta hai. Cards/settings sab visitors ko dikhane ke liye <b>Export JSON</b> bhej kar website update karwana hoga. <b>Website Users</b> ki list is se alag <b>online sync</b> hoti hai, is liye woh Admin ko har jagah se dikhti hai.
+        <b>Zaroori baat:</b> Har Admin login par GitHub owner token dobara verify hota hai — token ke baghair panel nahi khulta. Admin password sirf <b>is browser</b> mein save hota hai; GitHub token browser mein save nahi hota, sirf is session mein rehta hai aur page band/refresh par khatam ho jata hai — phir bhi token kisi ko mat do, aur shared PC par kaam ke baad Logout kar do. Software cards aur website settings bhi is browser mein save hoti hain; file GitHub par asal upload hoti hai aur us ka download link sab ke liye kaam karta hai. Cards/settings sab visitors ko dikhane ke liye <b>Export JSON</b> bhej kar website update karwana hoga. <b>Website Users</b> ki list is se alag <b>online sync</b> hoti hai, is liye woh Admin ko har jagah se dikhti hai.
       </div>
     </div>
   </div>
@@ -2508,10 +2540,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
   })();
 
   /* ============================================================
-     ADMIN PANEL (sirf Admin)
-     Admin password, GitHub token, software list aur settings
-     isi browser ke localStorage mein save hotay hain. File
-     upload asal GitHub API se hota hai (api.github.com).
+     ADMIN PANEL (sirf website owner)
+     Har login par pehle GitHub owner token website repository
+     (urdu-caption-studio.github.io) par write/admin permission
+     ke sath verify hota hai, phir Admin password check hota hai.
+     Baghair token ke panel nahi khulta aur aam visitor Admin
+     access nahi le sakta. File upload asal GitHub API se hota hai.
      ============================================================ */
   var LS_ADMIN = 'techrovix_admin_v1';
   var LS_ADMIN_SESSION = 'techrovix_admin_session_v1';
@@ -2519,17 +2553,85 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
   var LS_SETTINGS = 'techrovix_settings_v1';
   var LS_GH_TOKEN = 'techrovix_gh_token_v1';
   var GH_REPO = 'urdu-caption-studio/urdu-caption-studio';
+  var GH_WEBSITE_REPO = 'urdu-caption-studio/urdu-caption-studio.github.io';
+  /* Sirf token-verified session hi Admin mani jati hai. Purani
+     '1' wali session ab qabool nahi — dobara token verify hoga. */
+  var ADMIN_SESSION_VALUE = 'v2-owner-token-verified';
+  var adminTokenVerified = false;
+  var verifiedAdminToken = '';
+  var sessionGhToken = '';
+  /* Purana browser-mein-save token hata do — ab token sirf
+     is session ki memory mein rehta hai, save nahi hota. */
+  try{ localStorage.removeItem(LS_GH_TOKEN); }catch(e){}
 
   function adminRecord(){ return lsGet(LS_ADMIN, null); }
   function adminLoggedIn(){
-    try{ return sessionStorage.getItem(LS_ADMIN_SESSION) === '1' && !!adminRecord(); }
+    try{ return sessionStorage.getItem(LS_ADMIN_SESSION) === ADMIN_SESSION_VALUE && !!adminRecord(); }
     catch(e){ return false; }
   }
   function setAdminSession(on){
     try{
-      if(on) sessionStorage.setItem(LS_ADMIN_SESSION, '1');
+      if(on) sessionStorage.setItem(LS_ADMIN_SESSION, ADMIN_SESSION_VALUE);
       else sessionStorage.removeItem(LS_ADMIN_SESSION);
     }catch(e){}
+  }
+  function resetAdminVerification(){
+    adminTokenVerified = false;
+    verifiedAdminToken = '';
+    sessionGhToken = '';
+    var input = document.getElementById('adminVerifyToken');
+    if(input) input.value = '';
+    var status = document.getElementById('adminVerifyStatus');
+    if(status){ status.className = 'admin-status'; status.innerHTML = ''; }
+  }
+  function setAdminAuthEnabled(on){
+    ['adminSetupUser','adminSetupPass','adminSetupPass2','adminSetupBtn',
+     'adminLoginUser','adminLoginPass','adminLoginSubmitBtn'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.disabled = !on;
+    });
+    var note = document.getElementById('adminLockNote');
+    var text = document.getElementById('adminLockText');
+    if(note && text){
+      note.classList.toggle('unlocked', !!on);
+      text.textContent = on
+        ? 'Owner token verify ho gaya hai. Ab Admin password likh kar Panel kholo.'
+        : 'Pehle oopar owner token verify karo. Token verify honay se pehle neeche wala form band hai aur Admin Panel nahi khulega.';
+    }
+  }
+  /* GitHub se confirm karo ke token ko website repository par
+     write (push) ya admin permission hai. Baghair is ke Admin
+     Panel kabhi nahi khulta — aam visitor Admin nahi ban sakta. */
+  function verifyOwnerToken(token){
+    return fetch('https://api.github.com/repos/' + GH_WEBSITE_REPO, {
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    }).then(function(res){
+      if(res.status === 401) throw new Error('Token ghalat hai ya expire ho gaya hai. Admin Panel nahi khulega.');
+      if(res.status === 403 || res.status === 404) throw new Error('Is token ko website repository (urdu-caption-studio.github.io) ki permission nahi hai. Admin Panel nahi khulega.');
+      if(!res.ok) throw new Error('GitHub se jawab nahi aaya (code ' + res.status + '). Admin Panel nahi khulega.');
+      return res.json();
+    }).then(function(repo){
+      var perms = repo && repo.permissions;
+      if(!perms || (perms.admin !== true && perms.push !== true)){
+        throw new Error('Is token ko website repository par write/admin permission nahi hai. Admin Panel nahi khulega.');
+      }
+      return true;
+    });
+  }
+  function adminTokenGuard(errorId){
+    var current = document.getElementById('adminVerifyToken').value.trim();
+    if(!adminTokenVerified || !verifiedAdminToken || current !== verifiedAdminToken){
+      adminTokenVerified = false;
+      verifiedAdminToken = '';
+      setAdminAuthEnabled(false);
+      formError(errorId, 'Pehle GitHub owner token verify karo. Token ke baghair Admin Panel nahi khulega.');
+      return false;
+    }
+    return true;
   }
 
   /* ---------- software list load / normalize ---------- */
@@ -2647,13 +2749,15 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       var setup = !rec;
       document.getElementById('adminSetupForm').hidden = !setup;
       document.getElementById('adminLoginForm').hidden = setup;
-      document.getElementById('adminTitle').textContent = setup ? 'Admin account banao' : 'Admin Login';
+      document.getElementById('adminTitle').textContent = 'Admin Login';
       document.getElementById('adminAuthSub').textContent = setup
-        ? 'Pehli dafa hai — apna Admin username aur password banao. Is ke baad Admin Panel isi se khulega.'
-        : 'Yeh hissa sirf Admin ke liye hai. Aam user ko upload aur settings nahi milti.';
+        ? 'Yeh sirf website owner ke liye hai. Pehle GitHub owner token verify karo — us ke baad hi owner Admin password set ho sakega. Aam visitor ko Admin access nahi milta.'
+        : 'Yeh hissa sirf website owner (Admin) ke liye hai. Pehle GitHub owner token verify karo, phir Admin password likho — dono ke baghair Panel nahi khulega.';
+      setAdminAuthEnabled(adminTokenVerified);
     }
   }
   function openAdmin(){
+    if(!adminLoggedIn()) resetAdminVerification();
     refreshAdminView();
     adminOverlay.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -2669,8 +2773,59 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     if(e.key === 'Escape' && !adminOverlay.hidden) closeAdmin();
   });
 
+  document.getElementById('adminVerifyToken').addEventListener('input', function(){
+    if(adminTokenVerified){
+      adminTokenVerified = false;
+      verifiedAdminToken = '';
+      setAdminAuthEnabled(false);
+      var status = document.getElementById('adminVerifyStatus');
+      status.className = 'admin-status show info';
+      status.textContent = 'Token badal gaya hai — dobara verify karo. Us se pehle form band hai.';
+    }
+  });
+  document.getElementById('adminVerifyBtn').addEventListener('click', function(){
+    var btn = this;
+    var token = document.getElementById('adminVerifyToken').value.trim();
+    var status = document.getElementById('adminVerifyStatus');
+    adminTokenVerified = false;
+    verifiedAdminToken = '';
+    setAdminAuthEnabled(false);
+    if(!token){
+      status.className = 'admin-status show err';
+      status.textContent = 'Token likha hi nahi — baghair token ke Admin Panel nahi khulega.';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Token check ho raha hai…';
+    status.className = 'admin-status show info';
+    status.textContent = 'GitHub par owner permission check ho rahi hai…';
+    verifyOwnerToken(token).then(function(){
+      adminTokenVerified = true;
+      verifiedAdminToken = token;
+      sessionGhToken = token;
+      status.className = 'admin-status show ok';
+      status.textContent = 'Owner token verify ho gaya. Ab neeche Admin password likho.';
+      setAdminAuthEnabled(true);
+      var rec = adminRecord();
+      var focusEl = document.getElementById(rec ? 'adminLoginUser' : 'adminSetupUser');
+      if(focusEl) focusEl.focus();
+    }).catch(function(err){
+      adminTokenVerified = false;
+      verifiedAdminToken = '';
+      setAdminAuthEnabled(false);
+      status.className = 'admin-status show err';
+      status.textContent = (err && err.message && err.message.indexOf('Admin Panel nahi khulega') !== -1)
+        ? err.message
+        : 'Internet ya GitHub se rabta nahi ho raha. Admin Panel nahi khulega — connection check kar ke dobara try karo.';
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = 'Token verify karo';
+    });
+  });
+
   document.getElementById('adminSetupForm').addEventListener('submit', function(e){
     e.preventDefault();
+    if(!adminTokenGuard('adminSetupError')) return;
     var user = document.getElementById('adminSetupUser').value.trim();
     var pass = document.getElementById('adminSetupPass').value;
     var pass2 = document.getElementById('adminSetupPass2').value;
@@ -2682,12 +2837,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       setAdminSession(true);
       e.target.reset();
       refreshAdminView();
-      showToast('Admin account ban gaya. <b>Admin Panel</b> khul gaya hai.');
+      showToast('Owner Admin password set ho gaya. <b>Admin Panel</b> khul gaya hai.');
     });
   });
 
   document.getElementById('adminLoginForm').addEventListener('submit', function(e){
     e.preventDefault();
+    if(!adminTokenGuard('adminLoginError')) return;
     var user = document.getElementById('adminLoginUser').value.trim();
     var pass = document.getElementById('adminLoginPass').value;
     var rec = adminRecord();
@@ -2710,6 +2866,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
 
   document.getElementById('adminLogoutBtn').addEventListener('click', function(){
     setAdminSession(false);
+    resetAdminVerification();
     refreshAdminView();
     closeAdmin();
     showToast('Admin logout ho gaya. Panel band hai.');
@@ -3041,14 +3198,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
   });
 
   /* ---------- GitHub token + upload ---------- */
-  function ghToken(){
-    try{ return localStorage.getItem(LS_GH_TOKEN) || ''; }catch(e){ return ''; }
-  }
+  function ghToken(){ return sessionGhToken || ''; }
   function refreshTokenState(){
     var has = !!ghToken();
     document.getElementById('ghTokenState').textContent = has
-      ? 'Token is browser mein save hai (show nahi hota). Upload ke liye tayyar hai.'
-      : 'Token save nahi hai. Neeche walay steps se token bana kar paste karo.';
+      ? 'Token sirf is session mein hai (show nahi hota, browser mein save nahi hota). Upload ke liye tayyar hai.'
+      : 'Token is session mein nahi hai. Token paste kar ke rakho — page refresh ho to dobara paste karna hoga.';
     document.getElementById('ghTokenSteps').hidden = has;
   }
   document.getElementById('ghTokenSave').addEventListener('click', function(){
@@ -3059,14 +3214,14 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
       adminStatus('uploadStatus', 'Token sahi paste karo — yeh lambi si key hoti hai jo GitHub deta hai.', 'err');
       return;
     }
-    try{ localStorage.setItem(LS_GH_TOKEN, token); }catch(e){}
+    sessionGhToken = token;
     input.value = '';
     refreshTokenState();
-    adminStatus('uploadStatus', 'Token save ho gaya — sirf is browser mein. Ab file chuno aur upload karo.', 'ok');
+    adminStatus('uploadStatus', 'Token sirf is session ke liye rakh liya hai — browser mein save nahi hota. Ab file chuno aur upload karo.', 'ok');
   });
   document.getElementById('ghTokenClear').addEventListener('click', function(){
     if(!adminLoggedIn()) return;
-    try{ localStorage.removeItem(LS_GH_TOKEN); }catch(e){}
+    sessionGhToken = '';
     document.getElementById('ghToken').value = '';
     refreshTokenState();
     adminStatus('uploadStatus', 'Token delete ho gaya. Dobara upload ke liye token phir paste karna hoga.', 'info');
@@ -3100,7 +3255,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);f
     var fill = document.getElementById('uploadProgressFill');
 
     if(!token){
-      adminStatus('uploadStatus', 'Pehle GitHub token paste kar ke <b>Token save karo</b> dabao. Token banane ke steps upar diye hain.', 'err');
+      adminStatus('uploadStatus', 'Pehle GitHub token paste kar ke <b>Token is session ke liye rakho</b> dabao. Token banane ke steps upar diye hain.', 'err');
       return;
     }
     if(!file){
