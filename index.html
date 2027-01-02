@@ -498,6 +498,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .wu-total .wu-num{font-size:1.7rem;font-weight:900;color:var(--mint);line-height:1}
 .wu-total .wu-label{font-weight:800}
 .wu-total .wu-sub{color:var(--muted);font-size:.87rem;width:100%}
+.wu-admin-login{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0 6px}
+.wu-admin-login .field{margin:0}
+.wu-admin-login .wu-admin-hint{grid-column:1/-1;color:var(--muted);font-size:.88rem;line-height:1.55;margin:0}
+@media(max-width:640px){.wu-admin-login{grid-template-columns:1fr}.wu-admin-login .admin-btn{justify-content:center}}
 .admin-tab .tab-count{background:var(--mint);color:var(--on-mint);border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:6px}
 .admin-tab.active .tab-count{background:var(--on-mint);color:var(--mint)}
 
@@ -1237,11 +1241,11 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
         </details>
         <details>
           <summary>Is website par login kaisay karoon?</summary>
-          <div class="a">Upar right side par <b>Sign Up</b> button dabao, apna <b>naam, email aur password</b> likho — <b>sirf aam visitor account</b> banega, Admin account koi visitor nahi bana sakta (Admin sirf website owner hai). Agli dafa <b>Login</b> button se wohi email aur password likh kar login kar lo. Login ke baad jo software download karo ge, woh <b>My Downloads</b> list mein save ho jayega. Account <b>online save</b> hota hai, is liye kisi bhi PC/mobile se login ho jata hai. Website par sab ko sirf <b>total Registered Users ki tadaad</b> dikhti hai — naam aur email sirf <b>Admin</b> ko Admin Panel mein dikhtay hain, password kabhi show nahi hota. <b>Urdu Caption Studio software ka account alag hai</b>, woh software ke andar login hota hai. Download karne ke liye login zaroori nahi, sab software free hai.</div>
+          <div class="a">Upar right side par <b>Sign Up</b> button dabao, apna <b>naam, email aur password</b> likho — <b>sirf aam visitor account</b> banega, Admin account koi visitor nahi bana sakta (Admin sirf website owner hai). Agli dafa <b>Login</b> button se wohi email aur password likh kar login kar lo. Login ke baad jo software download karo ge, woh <b>My Downloads</b> list mein save ho jayega. Account <b>Firebase secure login</b> se online save hota hai, is liye kisi bhi PC/mobile se login ho jata hai, aur har user sirf <b>apna profile</b> dekh sakta hai. Website par sab ko sirf <b>total Registered Users ki tadaad</b> dikhti hai — naam aur email sirf <b>Admin</b> ko Admin Panel mein dikhtay hain, password website ki list mein save ya show nahi hota. <b>Urdu Caption Studio software ka account alag hai</b>, woh software ke andar login hota hai. Download karne ke liye login zaroori nahi, sab software free hai.</div>
         </details>
         <details>
           <summary>Admin login kahan hai? Upload aur settings kaisay manage karoon?</summary>
-          <div class="a">Page ke sab se neeche <b>Admin Login</b> ka chhota sa link hai — yeh <b>sirf website owner</b> ke liye hai, aam visitor ko Admin access nahi milta. Admin Panel tabhi khulta hai jab pehle <b>GitHub owner token</b> verify ho (website repository par write/admin permission wala) aur phir <b>Admin password</b> sahi likha jaye — token na ho ya ghalat ho to panel band rehta hai. Panel mein software <b>add / edit / delete</b>, GitHub par <b>file upload</b>, <b>website settings</b> aur <b>Website Users</b> ki list manage hoti hai. Yeh sab sirf Admin ko dikhta hai, aam user ko sirf total Registered Users ki tadaad dikhti hai. Agar Admin password bhool jao to pehle <b>GitHub owner token</b> verify karo, phir <b>“Password bhool gaye?”</b> par apne <b>security question</b> ka sahi jawab de kar naya password set kar lo — token ke baghair sawal bhi nahi dikhta. Security question Admin Panel ke <b>Security</b> tab mein set hota hai. Admin password aur GitHub token kisi ko mat do, chat mein kabhi mat bhejo.</div>
+          <div class="a">Page ke sab se neeche <b>Admin Login</b> ka chhota sa link hai — yeh <b>sirf website owner</b> ke liye hai, aam visitor ko Admin access nahi milta. Admin Panel tabhi khulta hai jab pehle <b>GitHub owner token</b> verify ho (website repository par write/admin permission wala) aur phir <b>Admin password</b> sahi likha jaye — token na ho ya ghalat ho to panel band rehta hai. Panel mein software <b>add / edit / delete</b>, GitHub par <b>file upload</b>, <b>website settings</b> aur <b>Website Users</b> ki list manage hoti hai — users list ke liye Website Users tab mein <b>Admin Firebase login</b> bhi lazmi hai. Yeh sab sirf Admin ko dikhta hai, aam user ko sirf total Registered Users ki tadaad dikhti hai. Agar Admin password bhool jao to pehle <b>GitHub owner token</b> verify karo, phir <b>“Password bhool gaye?”</b> par apne <b>security question</b> ka sahi jawab de kar naya password set kar lo — token ke baghair sawal bhi nahi dikhta. Security question Admin Panel ke <b>Security</b> tab mein set hota hai. Admin password aur GitHub token kisi ko mat do, chat mein kabhi mat bhejo.</div>
         </details>
         <details>
           <summary>Baaki software (Coming Soon walay) kab milenge?</summary>
@@ -1319,8 +1323,8 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
     <form id="loginForm" novalidate>
       <div class="form-error" id="loginError" role="alert"></div>
       <div class="field">
-        <label for="loginId">Email ya username</label>
-        <input type="text" id="loginId" autocomplete="username" placeholder="masalan: ali@gmail.com">
+        <label for="loginId">Email</label>
+        <input type="email" id="loginId" autocomplete="email" placeholder="masalan: ali@gmail.com">
       </div>
       <div class="field">
         <label for="loginPass">Password</label>
@@ -1356,7 +1360,7 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
         <li>Agli dafa <b>Login</b> mein wohi email aur password likho.</li>
         <li>Login ke baad jo software download karo ge, woh <b>My Downloads</b> mein save ho jayega.</li>
       </ol>
-      <p style="margin:12px 0 0"><b>Yeh sirf aam visitor account hai — is se koi Admin account nahi bana sakta.</b> Admin sirf website owner hai, us ka account pehle se bana hai. Account <b>online save</b> hota hai — kisi bhi PC/mobile se login kar sakte ho. Sab visitors ko sirf <b>total Registered Users ki tadaad</b> dikhti hai; aap ka naam aur email sirf <b>Admin</b> ko Admin Panel mein dikhta hai, password kabhi show nahi hota. <b>Urdu Caption Studio software ka account alag hai</b> — woh software ke andar login hota hai. Download ke liye login zaroori nahi, sab free hai.</p>
+      <p style="margin:12px 0 0"><b>Yeh sirf aam visitor account hai — is se koi Admin account nahi bana sakta.</b> Admin sirf website owner hai, us ka account pehle se bana hai. Account <b>Firebase secure login</b> se online save hota hai — kisi bhi PC/mobile se login kar sakte ho, aur har user sirf <b>apna profile</b> dekh sakta hai. Sab visitors ko sirf <b>total Registered Users ki tadaad</b> dikhti hai; aap ka naam aur email sirf <b>Admin</b> ko Admin Panel mein dikhta hai, password website ki list mein save ya show nahi hota. <b>Urdu Caption Studio software ka account alag hai</b> — woh software ke andar login hota hai. Download ke liye login zaroori nahi, sab free hai.</p>
     </div>
   </div>
 </div>
@@ -1503,22 +1507,36 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
       <!-- Website users (sirf Admin) -->
       <section class="admin-sec" id="adminSec-users" hidden>
         <h3>Website Users — account banane walay log</h3>
-        <p class="sec-sub">Website par jitne log <b>Sign Up</b> karein, woh sab yahan show hotay hain. Yeh list <b>online sync</b> hoti hai — Admin kahin se bhi login kar ke dekh sakta hai. Aam user ko sirf total tadaad dikhti hai, naam/email sirf Admin ko. Password yahan bhi show nahi hota.</p>
+        <p class="sec-sub">Website par jitne log <b>Sign Up</b> karein, woh sab yahan show hotay hain — lekin list sirf <b>Admin Firebase login</b> ke baad khulti hai. Visitor ko sirf total tadaad dikhti hai, aam user sirf apna profile dekh sakta hai, naam/email sirf Admin ko dikhtay hain. Password yahan show nahi hota.</p>
         <div class="wu-total">
           <span class="wu-num" data-reg-count>…</span>
           <span class="wu-label">Registered Users</span>
-          <span class="wu-sub" id="wuSyncNote">Online list load ho rahi hai…</span>
+          <span class="wu-sub" id="wuSyncNote">Admin Firebase login ke baad users list load hogi.</span>
         </div>
-        <div class="wu-tools">
-          <div class="search">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="wuSearch" placeholder="Naam ya email search karo…" aria-label="Website users search">
+        <form class="wu-admin-login" id="wuAdminLoginForm" novalidate>
+          <div class="field">
+            <label for="wuAdminEmail">Admin Firebase email</label>
+            <input type="email" id="wuAdminEmail" autocomplete="username" placeholder="Admin email likho">
           </div>
-          <button class="admin-btn" type="button" id="wuRefreshBtn">Refresh</button>
-          <button class="admin-btn" type="button" id="wuCsvBtn">Export CSV</button>
-        </div>
+          <div class="field">
+            <label for="wuAdminPass">Admin Firebase password</label>
+            <input type="password" id="wuAdminPass" autocomplete="current-password" placeholder="Admin password likho">
+          </div>
+          <button class="admin-btn primary" type="submit" id="wuAdminLoginBtn">Users list kholo</button>
+          <p class="wu-admin-hint">Yeh wohi Admin email/password hai jo Firebase Authentication mein banaya gaya hai. Yeh login sirf is page session ki memory mein rehta hai, browser mein save nahi hota. <b>Note:</b> Delete se sirf user ka profile delete hota hai; us ka login account band karna ho to Firebase console se bhi band karein.</p>
+        </form>
         <div class="admin-status" id="wuStatus"></div>
-        <div class="admin-list" id="wuList" style="max-height:420px"></div>
+        <div id="wuDataWrap" hidden>
+          <div class="wu-tools">
+            <div class="search">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="wuSearch" placeholder="Naam ya email search karo…" aria-label="Website users search">
+            </div>
+            <button class="admin-btn" type="button" id="wuRefreshBtn">Refresh</button>
+            <button class="admin-btn" type="button" id="wuCsvBtn">Export CSV</button>
+          </div>
+          <div class="admin-list" id="wuList" style="max-height:420px"></div>
+        </div>
       </section>
 
       <!-- Software manage -->
@@ -1721,7 +1739,7 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
       </section>
 
       <div class="admin-note">
-        <b>Zaroori baat:</b> Har Admin login par GitHub owner token dobara verify hota hai — token ke baghair panel nahi khulta. Admin password sirf <b>is browser</b> mein save hota hai; GitHub token browser mein save nahi hota, sirf is session mein rehta hai aur page band/refresh par khatam ho jata hai — phir bhi token kisi ko mat do, aur shared PC par kaam ke baad Logout kar do. Software cards aur website settings bhi is browser mein save hoti hain; file GitHub par asal upload hoti hai aur us ka download link sab ke liye kaam karta hai. Cards/settings sab visitors ko dikhane ke liye <b>Export JSON</b> bhej kar website update karwana hoga. <b>Website Users</b> ki list is se alag <b>online sync</b> hoti hai, is liye woh Admin ko har jagah se dikhti hai.
+        <b>Zaroori baat:</b> Har Admin login par GitHub owner token dobara verify hota hai — token ke baghair panel nahi khulta. Admin password sirf <b>is browser</b> mein save hota hai; GitHub token browser mein save nahi hota, sirf is session mein rehta hai aur page band/refresh par khatam ho jata hai — phir bhi token kisi ko mat do, aur shared PC par kaam ke baad Logout kar do. Software cards aur website settings bhi is browser mein save hoti hain; file GitHub par asal upload hoti hai aur us ka download link sab ke liye kaam karta hai. Cards/settings sab visitors ko dikhane ke liye <b>Export JSON</b> bhej kar website update karwana hoga. <b>Website Users</b> ki list Firebase se mehfooz hai aur sirf <b>Admin Firebase login</b> ke baad khulti hai; woh login browser mein save nahi hota.
       </div>
     </div>
   </div>
@@ -2137,15 +2155,24 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
   }
 
   /* ============================================================
-     TECH ROVIX website account (online)
-     Account online save hota hai — Admin Panel ke Website Users
-     tab mein sab registered log show hotay hain, public ko sirf
-     total tadaad dikhti hai. My Downloads list is browser mein
-     rehti hai. Software ka account is se alag hai, woh Urdu
-     Caption Studio ke andar hota hai.
+     TECH ROVIX website account — Firebase Authentication
+     Har user ka login Firebase Auth se hota hai aur woh sirf
+     apna profile (website_profiles/{uid}) parh/badal sakta hai.
+     Visitor ko sirf total Registered Users ki tadaad
+     (ucs/website_count) dikhti hai — users ki list kabhi
+     visitor ya aam user ko nahi milti. My Downloads list is
+     browser mein rehti hai. Software ka account is se alag hai,
+     woh Urdu Caption Studio ke andar hota hai.
      ============================================================ */
-  var LS_USERS = 'techrovix_users_v1';
-  var LS_SESSION = 'techrovix_session_v1';
+  var LS_FIREBASE_SESSION = 'techrovix_firebase_session_v2';
+  var LS_DOWNLOADS_PREFIX = 'techrovix_my_downloads_v2:';
+  /* Web API key sirf public project identifier hai, secret nahi —
+     asal hifazat Firebase Auth aur Firestore rules se hoti hai. */
+  var FIREBASE_API_KEY = 'AIzaSyDB2L5riS5V_izZEHHFZBiRq8GcW6iUsyg';
+  var FIREBASE_AUTH_BASE = 'https://identitytoolkit.googleapis.com/v1/accounts:';
+  var FIREBASE_TOKEN_URL = 'https://securetoken.googleapis.com/v1/token?key=' + FIREBASE_API_KEY;
+  var FIRESTORE_DOCS = 'https://firestore.googleapis.com/v1/projects/urducaptionstudio'
+    + '/databases/(default)/documents';
 
   function lsGet(key, fallback){
     try{
@@ -2159,16 +2186,60 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
   function lsRemove(key){
     try{ localStorage.removeItem(key); }catch(e){}
   }
-  function getUsers(){ return lsGet(LS_USERS, []); }
-  function saveUsers(users){ lsSet(LS_USERS, users); }
-  function currentUser(){
-    var email = lsGet(LS_SESSION, null);
-    if(!email) return null;
-    var users = getUsers();
-    for(var i=0;i<users.length;i++){
-      if(users[i].email === email) return users[i];
+  /* Purana obfuscated users system khatam: purani users list,
+     us ka cache aur local password hashes browser se hata do. */
+  ['techrovix_users_v1', 'techrovix_session_v1',
+   'techrovix_online_users_cache_v1'].forEach(lsRemove);
+
+  function storedSession(){
+    var sess = lsGet(LS_FIREBASE_SESSION, null);
+    if(!sess || !sess.uid || !sess.email || !sess.idToken || !sess.refreshToken){
+      return null;
     }
-    return null;
+    return sess;
+  }
+  function saveSession(sess){ lsSet(LS_FIREBASE_SESSION, sess); }
+  function clearFirebaseSession(){ lsRemove(LS_FIREBASE_SESSION); }
+  function getMyDownloads(uid){
+    var list = lsGet(LS_DOWNLOADS_PREFIX + uid, []);
+    return Array.isArray(list) ? list : [];
+  }
+  function saveMyDownloads(uid, list){
+    lsSet(LS_DOWNLOADS_PREFIX + uid, list);
+  }
+  function currentUser(){
+    var sess = storedSession();
+    if(!sess) return null;
+    return {
+      uid: sess.uid,
+      email: sess.email,
+      name: sess.name || sess.email.split('@')[0],
+      downloadsCount: Math.max(0, parseInt(sess.downloadsCount, 10) || 0),
+      downloads: getMyDownloads(sess.uid)
+    };
+  }
+  function validEmail(email){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  /* ---------- Admin password / security question hashing ----------
+     Yeh sirf website owner ke local Admin gate aur security
+     question ke jawab ke liye hai. Aam users ke password kabhi
+     is website par save nahi hotay — woh Firebase Auth ke paas
+     rehtay hain. */
+  function fallbackHash(text){
+    var h1 = 5381, h2 = 52711;
+    for(var i=0;i<text.length;i++){
+      var c = text.charCodeAt(i);
+      h1 = ((h1 << 5) + h1 + c) >>> 0;
+      h2 = ((h2 << 5) + h2) ^ c;
+    }
+    return 'f' + h1.toString(16) + h2.toString(16);
   }
   function hashPassword(email, password){
     var text = 'techrovix:' + email + ':' + password;
@@ -2181,193 +2252,6 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
     }
     return Promise.resolve(fallbackHash(text));
   }
-  function fallbackHash(text){
-    var h1 = 5381, h2 = 52711;
-    for(var i=0;i<text.length;i++){
-      var c = text.charCodeAt(i);
-      h1 = ((h1 << 5) + h1 + c) >>> 0;
-      h2 = ((h2 << 5) + h2) ^ c;
-    }
-    return 'f' + h1.toString(16) + h2.toString(16);
-  }
-  function validEmail(email){
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  }
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
-
-  /* ---------- online website users (Admin ko sab show hon) ----------
-     Account online save hota hai taake Admin Panel ke Website Users
-     tab mein sab registered log kahin se bhi dikhein. Public ko sirf
-     total tadaad dikhti hai. Password kabhi plain save nahi hota —
-     salted SHA-256 hash save hota hai. List obfuscated (XOR+base64)
-     form mein online rehti hai. Internet na ho to is browser ka
-     cache use hota hai aur saaf message aata hai. */
-  var LS_ONLINE_CACHE = 'techrovix_online_users_cache_v1';
-  var WU_DOC = 'website_users';
-  var _wuK = 'GxMgOwkjHhhoFm8oMwlvDAUzIAAfEhIcABgzCCtiHTkNbDMPKSM9';
-  function wuKey(){
-    var raw = atob(_wuK), out = '';
-    for(var i=0;i<raw.length;i++) out += String.fromCharCode(raw.charCodeAt(i) ^ 0x5A);
-    return out;
-  }
-  function wuUrl(){
-    return 'https://firestore.googleapis.com/v1/projects/urducaptionstudio'
-      + '/databases/(default)/documents/ucs/' + WU_DOC + '?key=' + wuKey();
-  }
-  var WU_XOR = 'TR-website-users-2026';
-  function wuEncode(text){
-    var bytes = new TextEncoder().encode(text), bin = '';
-    for(var i=0;i<bytes.length;i++){
-      bin += String.fromCharCode(bytes[i] ^ WU_XOR.charCodeAt(i % WU_XOR.length));
-    }
-    return btoa(bin);
-  }
-  function wuDecode(blob){
-    var bin = atob(blob), bytes = new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++){
-      bytes[i] = bin.charCodeAt(i) ^ WU_XOR.charCodeAt(i % WU_XOR.length);
-    }
-    return new TextDecoder().decode(bytes);
-  }
-  function normalizeOnlineUser(u){
-    if(!u || typeof u.email !== 'string' || !validEmail(u.email.trim().toLowerCase())) return null;
-    return {
-      name: String(u.name || '').trim().slice(0, 80) || 'User',
-      email: u.email.trim().toLowerCase(),
-      salt: String(u.salt || ''),
-      passHash: String(u.passHash || ''),
-      createdAt: String(u.createdAt || ''),
-      lastLoginAt: String(u.lastLoginAt || ''),
-      downloadsCount: Math.max(0, parseInt(u.downloadsCount, 10) || 0)
-    };
-  }
-  function onlineRecord(u){
-    return normalizeOnlineUser(u);
-  }
-  function updateRegisteredCount(n){
-    if(typeof n !== 'number' || isNaN(n)) return;
-    document.querySelectorAll('[data-reg-count]').forEach(function(el){
-      el.textContent = n.toLocaleString('en-US');
-    });
-  }
-  function cacheOnlineUsers(list){
-    lsSet(LS_ONLINE_CACHE, {users:list, fetchedAt:new Date().toISOString()});
-    updateRegisteredCount(list.length);
-    /* local cache merge: My Downloads list is browser ki rehti hai */
-    var local = getUsers(), byEmail = {};
-    local.forEach(function(u){ byEmail[u.email] = u; });
-    var merged = list.map(function(u){
-      var old = byEmail[u.email] || {};
-      return {
-        name:u.name, email:u.email, salt:u.salt, passHash:u.passHash,
-        createdAt:u.createdAt, lastLoginAt:u.lastLoginAt,
-        downloadsCount:u.downloadsCount,
-        downloads:Array.isArray(old.downloads) ? old.downloads : []
-      };
-    });
-    local.forEach(function(u){
-      if(u.pendingSync && !list.some(function(x){ return x.email === u.email; })){
-        merged.push(u);
-      }
-    });
-    saveUsers(merged);
-  }
-  function cachedOnlineUsers(){
-    var c = lsGet(LS_ONLINE_CACHE, null);
-    if(c && Array.isArray(c.users)){
-      return c.users.map(normalizeOnlineUser).filter(Boolean);
-    }
-    return null;
-  }
-  function wuFetch(url, options){
-    options = options || {};
-    if(window.AbortController){
-      var ctrl = new AbortController();
-      options.signal = ctrl.signal;
-      setTimeout(function(){ ctrl.abort(); }, 12000);
-    }
-    return fetch(url, options);
-  }
-  function fetchOnlineUsers(){
-    return wuFetch(wuUrl()).then(function(res){
-      if(res.status === 404) return [];
-      if(!res.ok) throw new Error('online-' + res.status);
-      return res.json();
-    }).then(function(doc){
-      if(Array.isArray(doc)) { cacheOnlineUsers(doc); return doc; }
-      var blob = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
-      if(!blob) { cacheOnlineUsers([]); return []; }
-      var data = JSON.parse(wuDecode(blob));
-      var list = (Array.isArray(data) ? data : (data.users || []))
-        .map(normalizeOnlineUser).filter(Boolean);
-      cacheOnlineUsers(list);
-      return list;
-    });
-  }
-  /* public counter: homepage sirf total tadaad leta hai, poori
-     users list nahi — naam/email sirf login/Admin par aate hain */
-  function wuCountUrl(){
-    return 'https://firestore.googleapis.com/v1/projects/urducaptionstudio'
-      + '/databases/(default)/documents/ucs/website_count?key=' + wuKey();
-  }
-  function fetchPublicCount(){
-    return wuFetch(wuCountUrl()).then(function(res){
-      if(res.status === 404) return null;
-      if(!res.ok) throw new Error('count-' + res.status);
-      return res.json();
-    }).then(function(doc){
-      if(!doc) return null;
-      var v = doc.fields && doc.fields.count && doc.fields.count.integerValue;
-      var n = parseInt(v, 10);
-      return isNaN(n) ? null : n;
-    });
-  }
-  function pushPublicCount(n){
-    var body = {fields:{
-      count:{integerValue:String(n)},
-      updated_at:{integerValue:String(Math.floor(Date.now() / 1000))}
-    }};
-    return wuFetch(wuCountUrl(), {
-      method:'PATCH', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(body)
-    }).then(function(res){
-      if(!res.ok) throw new Error('count-save-' + res.status);
-      updateRegisteredCount(n);
-    });
-  }
-  function pushOnlineUsers(list){
-    var clean = list.map(normalizeOnlineUser).filter(Boolean);
-    var body = {fields:{
-      data:{stringValue: wuEncode(JSON.stringify({users:clean, updated_at:new Date().toISOString()}))},
-      updated_at:{integerValue: String(Math.floor(Date.now() / 1000))}
-    }};
-    return wuFetch(wuUrl(), {
-      method:'PATCH',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(body)
-    }).then(function(res){
-      if(!res.ok) throw new Error('online-save-' + res.status);
-      cacheOnlineUsers(clean);
-      return pushPublicCount(clean.length).catch(function(){}).then(function(){
-        return clean;
-      });
-    });
-  }
-  /* fresh list par change kar ke save karo — do log ek sath signup
-     karein to ek doosray ko mitaye nahi */
-  function mutateOnlineUsers(mutator){
-    return fetchOnlineUsers().then(function(list){
-      var result = mutator(list.slice());
-      var next = (result && result.list) ? result.list : list;
-      return pushOnlineUsers(next).then(function(saved){
-        return {list:saved, value:result ? result.value : null};
-      });
-    });
-  }
   function makeSalt(){
     var out = '';
     if(window.crypto && crypto.getRandomValues){
@@ -2379,7 +2263,6 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
     for(var i=0;i<32;i++) out += Math.floor(Math.random() * 16).toString(16);
     return out;
   }
-  /* slow password hash (PBKDF2) — plain password kabhi save nahi */
   function pbkdf2Hex(salt, email, password, iterations){
     var text = 'techrovix-website:' + salt + ':' + email + ':' + password;
     if(window.crypto && crypto.subtle && window.TextEncoder){
@@ -2404,72 +2287,228 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
       return 'pbkdf2$' + iterations + '$' + hex;
     });
   }
-  function verifyUserPassword(user, password){
-    if(user.salt && String(user.passHash).indexOf('pbkdf2$') === 0){
-      var parts = String(user.passHash).split('$');
-      var iterations = parseInt(parts[1], 10) || 120000;
-      return pbkdf2Hex(user.salt, user.email, password, iterations).then(function(hex){
-        return ('pbkdf2$' + iterations + '$' + hex) === user.passHash;
-      });
+
+  /* ---------- Firebase REST helpers ---------- */
+  function fbFetch(url, options){
+    options = options || {};
+    if(window.AbortController){
+      var ctrl = new AbortController();
+      options.signal = ctrl.signal;
+      setTimeout(function(){ ctrl.abort(); }, 15000);
     }
-    if(user.salt){
-      var text = 'techrovix-website:' + user.salt + ':' + user.email + ':' + password;
-      if(window.crypto && crypto.subtle && window.TextEncoder){
-        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
-          var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
-            return ('0' + b.toString(16)).slice(-2);
-          }).join('');
-          return hex === user.passHash;
-        }).catch(function(){ return fallbackHash(text) === user.passHash; });
+    return fetch(url, options);
+  }
+  function fbParse(res){
+    return res.text().then(function(text){
+      var data = {};
+      try{ data = text ? JSON.parse(text) : {}; }catch(e){ data = {}; }
+      if(!res.ok){
+        var msg = (data && data.error && data.error.message) || '';
+        var err = new Error(msg || ('firebase-' + res.status));
+        err.status = res.status;
+        err.code = String(msg).split(/[\s:]/)[0] || ('HTTP_' + res.status);
+        throw err;
       }
-      return Promise.resolve(fallbackHash(text) === user.passHash);
-    }
-    return hashPassword(user.email, password).then(function(h){
-      return h === user.passHash;
+      return data;
     });
+  }
+  function sessionFromAuth(data, fallbackEmail, fallbackName){
+    return {
+      idToken: data.idToken,
+      refreshToken: data.refreshToken,
+      uid: data.localId,
+      email: String(data.email || fallbackEmail || '').toLowerCase(),
+      name: data.displayName || fallbackName || '',
+      downloadsCount: 0,
+      expiresAt: Date.now() + ((parseInt(data.expiresIn, 10) || 3600) * 1000)
+    };
+  }
+  function authRequest(action, email, password){
+    return fbFetch(FIREBASE_AUTH_BASE + action + '?key=' + FIREBASE_API_KEY, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email: email, password: password, returnSecureToken: true})
+    }).then(fbParse).then(function(data){
+      return sessionFromAuth(data, email, '');
+    });
+  }
+  function refreshSession(sess){
+    var body = 'grant_type=refresh_token&refresh_token='
+      + encodeURIComponent(sess.refreshToken);
+    return fbFetch(FIREBASE_TOKEN_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: body
+    }).then(fbParse).then(function(data){
+      sess.idToken = data.id_token;
+      sess.refreshToken = data.refresh_token || sess.refreshToken;
+      sess.uid = data.user_id || sess.uid;
+      sess.expiresAt = Date.now() + ((parseInt(data.expires_in, 10) || 3600) * 1000);
+      var cur = storedSession();
+      if(cur && cur.uid === sess.uid) saveSession(sess);
+      return sess;
+    });
+  }
+  function ensureFreshSession(sess){
+    if(!sess) return Promise.reject(new Error('no-session'));
+    if(sess.expiresAt && sess.expiresAt - Date.now() > 60000){
+      return Promise.resolve(sess);
+    }
+    return refreshSession(sess).catch(function(err){
+      var cur = storedSession();
+      if(cur && cur.uid === sess.uid) clearFirebaseSession();
+      throw err;
+    });
+  }
+  function firestoreRequest(path, sess, options){
+    options = options || {};
+    return ensureFreshSession(sess).then(function(fresh){
+      var headers = {'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + fresh.idToken};
+      return fbFetch(FIRESTORE_DOCS + path, {
+        method: options.method || 'GET',
+        headers: headers,
+        body: options.body ? JSON.stringify(options.body) : undefined
+      });
+    }).then(fbParse);
+  }
+  function authErrorMessage(err, mode){
+    var code = (err && err.code) || '';
+    if(code === 'EMAIL_EXISTS'){
+      return 'Is email par account pehle se bana hai. Login kar lo.';
+    }
+    if(code === 'WEAK_PASSWORD'){
+      return 'Password kamzor hai — kam az kam 6 characters ka mazboot password rakho.';
+    }
+    if(code === 'OPERATION_NOT_ALLOWED' || code === 'CONFIGURATION_NOT_FOUND'){
+      if(mode === 'signup'){
+        return 'Signup abhi tayyar ho raha hai, thodi dair baad try karo.';
+      }
+      return 'Login abhi tayyar ho raha hai, thodi dair baad try karo.';
+    }
+    if(code === 'INVALID_EMAIL'){
+      return 'Sahi email likho, masalan: ali@gmail.com';
+    }
+    if(code === 'EMAIL_NOT_FOUND' || code === 'INVALID_PASSWORD'
+        || code === 'INVALID_LOGIN_CREDENTIALS'){
+      return 'Email ya password ghalat hai. Dobara sahi likho, ya pehle Sign Up se account banao.';
+    }
+    if(code === 'USER_DISABLED'){
+      return 'Yeh account band hai. Admin se rabta karo.';
+    }
+    if(code === 'TOO_MANY_ATTEMPTS_TRY_LATER'){
+      return 'Bohat zyada try ho gayi hain. Thodi dair baad dobara try karo.';
+    }
+    if(err && (err.name === 'AbortError' || err instanceof TypeError)){
+      return 'Internet nahi hai ya connection slow hai. Internet on kar ke dobara try karo.';
+    }
+    return 'Kuch masla ho gaya hai. Thodi dair baad dobara try karo.';
+  }
+
+  /* ---------- public registered count (sirf total tadaad) ---------- */
+  function updateRegisteredCount(n){
+    if(typeof n !== 'number' || isNaN(n)) return;
+    document.querySelectorAll('[data-reg-count]').forEach(function(el){
+      el.textContent = n.toLocaleString('en-US');
+    });
+  }
+  function fetchPublicCount(){
+    return fbFetch(FIRESTORE_DOCS + '/ucs/website_count?key=' + FIREBASE_API_KEY)
+      .then(function(res){
+        if(res.status === 404) return 0;
+        return fbParse(res).then(function(doc){
+          var v = doc && doc.fields && doc.fields.count
+            && doc.fields.count.integerValue;
+          var n = parseInt(v, 10);
+          return isNaN(n) ? 0 : n;
+        });
+      });
   }
   function refreshRegisteredCount(){
-    var cached = cachedOnlineUsers();
-    if(cached) updateRegisteredCount(cached.length);
     return fetchPublicCount().then(function(n){
-      if(typeof n === 'number'){
-        updateRegisteredCount(n);
-        return n;
-      }
-      /* count doc abhi nahi bana: ek dafa list se bana do */
-      return fetchOnlineUsers().then(function(list){
-        return pushPublicCount(list.length).catch(function(){}).then(function(){
-          return list.length;
-        });
-      });
+      updateRegisteredCount(n);
+      return n;
     }).catch(function(){
-      if(!cached){
-        document.querySelectorAll('[data-reg-count]').forEach(function(el){
-          el.textContent = '—';
-        });
-      }
-      return cached ? cached.length : null;
+      document.querySelectorAll('[data-reg-count]').forEach(function(el){
+        el.textContent = '—';
+      });
+      return null;
     });
   }
-  /* offline banaya account internet aane par online bhej do */
-  function syncPendingUsers(){
-    var pending = getUsers().filter(function(u){ return u.pendingSync; });
-    if(!pending.length) return;
-    mutateOnlineUsers(function(list){
-      pending.forEach(function(u){
-        if(!list.some(function(x){ return x.email === u.email; })){
-          list.push(onlineRecord(u));
-        }
+  function incrementWebsiteCount(sess){
+    return fetchPublicCount().then(function(n){
+      var next = n + 1;
+      return firestoreRequest('/ucs/website_count'
+        + '?updateMask.fieldPaths=count&updateMask.fieldPaths=updated_at', sess, {
+        method: 'PATCH',
+        body: {fields: {
+          count: {integerValue: String(next)},
+          updated_at: {integerValue: String(Math.floor(Date.now() / 1000))}
+        }}
+      }).then(function(){
+        updateRegisteredCount(next);
+        return next;
       });
-      return {list:list};
-    }).then(function(){
-      var users = getUsers().map(function(u){
-        delete u.pendingSync;
-        return u;
+    });
+  }
+
+  /* ---------- apna profile (website_profiles/{uid}) ---------- */
+  function profileFields(profile){
+    return {
+      name: {stringValue: String(profile.name || '')},
+      email: {stringValue: String(profile.email || '')},
+      createdAt: {stringValue: String(profile.createdAt || '')},
+      lastLoginAt: {stringValue: String(profile.lastLoginAt || '')},
+      downloadsCount: {integerValue: String(Math.max(0,
+        parseInt(profile.downloadsCount, 10) || 0))}
+    };
+  }
+  function decodeProfile(doc){
+    if(!doc || !doc.fields) return null;
+    var f = doc.fields;
+    function str(key){ return f[key] && f[key].stringValue ? f[key].stringValue : ''; }
+    var uid = String(doc.name || '').split('/').pop();
+    var email = str('email').trim().toLowerCase();
+    if(!uid || !validEmail(email)) return null;
+    return {
+      uid: uid,
+      name: str('name').trim() || email.split('@')[0],
+      email: email,
+      createdAt: str('createdAt'),
+      lastLoginAt: str('lastLoginAt'),
+      downloadsCount: Math.max(0,
+        parseInt(f.downloadsCount && f.downloadsCount.integerValue, 10) || 0)
+    };
+  }
+  function createOwnProfile(sess, profile){
+    return firestoreRequest('/website_profiles/' + encodeURIComponent(sess.uid), sess, {
+      method: 'PATCH',
+      body: {fields: profileFields(profile)}
+    });
+  }
+  function patchOwnProfile(sess, fields, masks){
+    var query = masks.map(function(mask){
+      return 'updateMask.fieldPaths=' + encodeURIComponent(mask);
+    }).join('&');
+    return firestoreRequest('/website_profiles/' + encodeURIComponent(sess.uid)
+      + '?' + query, sess, {method: 'PATCH', body: {fields: fields}});
+  }
+  function getOwnProfile(sess){
+    return firestoreRequest('/website_profiles/' + encodeURIComponent(sess.uid), sess)
+      .then(decodeProfile)
+      .catch(function(err){
+        if(err && err.status === 404) return null;
+        throw err;
       });
-      saveUsers(users);
+  }
+  function restoreFirebaseSession(){
+    var sess = storedSession();
+    if(!sess) return;
+    ensureFreshSession(sess).then(function(){
       refreshAuthUI();
-    }).catch(function(){ /* abhi offline hai, agli dafa phir try hoga */ });
+    }).catch(function(){
+      refreshAuthUI();
+    });
   }
 
   /* ---------- header account state ---------- */
@@ -2509,7 +2548,7 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
   });
 
   document.getElementById('logoutBtn').addEventListener('click', function(){
-    lsRemove(LS_SESSION);
+    clearFirebaseSession();
     refreshAuthUI();
     showToast('Logout ho gaya. <b>TECH ROVIX</b> par dobara ana ho to Login kar lena.');
   });
@@ -2574,15 +2613,15 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
       btn.disabled = false;
     }
   }
-  function finishLogin(user, offline){
-    lsSet(LS_SESSION, user.email);
+  function finishLogin(sess, message){
+    saveSession(sess);
     refreshAuthUI();
     closeAuth();
     loginForm.reset();
     signupForm.reset();
-    showToast('Khush amdeed' + (offline ? ' (offline login)' : '') + ', <b>'
-      + escapeHtml(user.name) + '</b>! Login ho gaya.'
-      + (offline ? ' Internet aane par account online sync ho jayega.' : ''));
+    showToast(message || ('Khush amdeed, <b>'
+      + escapeHtml(sess.name || sess.email.split('@')[0])
+      + '</b>! Login ho gaya.'));
   }
 
   signupForm.addEventListener('submit', function(e){
@@ -2594,131 +2633,79 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
     if(!validEmail(email)){ formError('signupError', 'Sahi email likho, masalan: ali@gmail.com'); return; }
     if(pass.length < 6){ formError('signupError', 'Password kam az kam 6 characters ka rakho.'); return; }
     setAuthBusy(signupForm, true, 'Account ban raha hai…');
-    var salt = makeSalt();
-    hashSalted(salt, email, pass).then(function(hash){
-      var record = {
-        name:name, email:email, salt:salt, passHash:hash,
-        createdAt:new Date().toISOString(),
-        lastLoginAt:new Date().toISOString(), downloadsCount:0
+    var now = new Date().toISOString();
+    authRequest('signUp', email, pass).then(function(sess){
+      sess.name = name;
+      sess.downloadsCount = 0;
+      var profile = {
+        name: name, email: email, createdAt: now,
+        lastLoginAt: now, downloadsCount: 0
       };
-      return mutateOnlineUsers(function(list){
-        if(list.some(function(u){ return u.email === email; })){
-          var err = new Error('duplicate'); err.code = 'duplicate'; throw err;
-        }
-        list.push(record);
-        return {list:list, value:record};
+      return createOwnProfile(sess, profile).then(function(){
+        return incrementWebsiteCount(sess).catch(function(){
+          /* account aur profile ban gaye hain; count agli refresh
+             par theek ho jayega, signup fail nahi karna */
+          refreshRegisteredCount();
+        });
       }).then(function(){
         setAuthBusy(signupForm, false);
-        finishLogin(record, false);
-        showToast('Khush amdeed <b>' + escapeHtml(name)
+        finishLogin(sess, 'Khush amdeed <b>' + escapeHtml(name)
           + '</b>! Account online ban gaya aur login bhi ho gaya.');
-      }).catch(function(err){
+      }).catch(function(){
+        /* Firebase account ban gaya hai lekin profile save nahi
+           hua — login rehne do, agli login par profile ban jayega */
         setAuthBusy(signupForm, false);
-        if(err && err.code === 'duplicate'){
-          formError('signupError', 'Is email par account pehle se bana hai. Login kar lo.');
-          return;
-        }
-        /* offline: account is browser mein save, internet aate hi
-           online sync ho jayega aur Admin ko show ho jayega */
-        var users = getUsers();
-        if(users.some(function(u){ return u.email === email; })){
-          formError('signupError', 'Internet nahi hai aur is email ka account is browser mein pehle se hai. Login kar lo.');
-          return;
-        }
-        record.downloads = [];
-        record.pendingSync = true;
-        users.push(record);
-        saveUsers(users);
-        finishLogin(record, true);
-        showToast('Internet nahi hai — account <b>is browser mein save</b> ho gaya. '
-          + 'Internet aate hi online sync ho jayega.');
+        finishLogin(sess, 'Khush amdeed <b>' + escapeHtml(name)
+          + '</b>! Account ban gaya hai. Profile save mein masla aya hai — thodi dair baad dobara Login kar lena.');
       });
+    }).catch(function(err){
+      setAuthBusy(signupForm, false);
+      formError('signupError', authErrorMessage(err, 'signup'));
     });
   });
 
   loginForm.addEventListener('submit', function(e){
     e.preventDefault();
-    var id = document.getElementById('loginId').value.trim().toLowerCase();
+    var email = document.getElementById('loginId').value.trim().toLowerCase();
     var pass = document.getElementById('loginPass').value;
-    if(!id){ formError('loginError', 'Email ya username likho.'); return; }
+    if(!validEmail(email)){ formError('loginError', 'Sahi email likho, masalan: ali@gmail.com'); return; }
     if(!pass){ formError('loginError', 'Password likho.'); return; }
     setAuthBusy(loginForm, true, 'Login ho raha hai…');
-
-    function findIn(list){
-      for(var i=0;i<list.length;i++){
-        if(list[i].email === id || list[i].name.trim().toLowerCase() === id) return list[i];
-      }
-      return null;
-    }
-    function offlineLogin(){
-      setAuthBusy(loginForm, false);
-      var user = findIn(getUsers());
-      if(!user){
-        formError('loginError', 'Internet nahi hai aur is browser mein yeh account save nahi hai. Internet on kar ke login karo, ya pehle Sign Up karo.');
-        return;
-      }
-      verifyUserPassword(user, pass).then(function(ok){
-        if(!ok){ formError('loginError', 'Password ghalat hai. Dobara sahi password likho.'); return; }
-        finishLogin(user, true);
-        syncPendingUsers();
-      });
-    }
-
-    fetchOnlineUsers().then(function(list){
-      var user = findIn(list);
-      if(!user){
-        /* purana browser-only account: sahi password ho to online
-           le aao taake Admin ko bhi show ho */
-        var local = findIn(getUsers());
-        if(local && !local.pendingSync){
-          return verifyUserPassword(local, pass).then(function(ok){
-            if(!ok){
-              setAuthBusy(loginForm, false);
-              formError('loginError', 'Password ghalat hai. Dobara sahi password likho.');
-              return;
-            }
-            var migrated = onlineRecord({
-              name:local.name, email:local.email, salt:local.salt || '',
-              passHash:local.passHash, createdAt:local.createdAt || new Date().toISOString(),
-              lastLoginAt:new Date().toISOString(),
-              downloadsCount: local.downloadsCount || (local.downloads ? local.downloads.length : 0)
-            });
-            return mutateOnlineUsers(function(fresh){
-              if(!fresh.some(function(u){ return u.email === migrated.email; })){
-                fresh.push(migrated);
-              }
-              return {list:fresh};
-            }).then(function(){
-              setAuthBusy(loginForm, false);
-              finishLogin(migrated, false);
-            });
-          });
+    authRequest('signInWithPassword', email, pass).then(function(sess){
+      return getOwnProfile(sess).then(function(profile){
+        var now = new Date().toISOString();
+        if(!profile){
+          /* profile kisi wajah se nahi bana tha — ab bana do */
+          profile = {
+            name: sess.name || email.split('@')[0], email: email,
+            createdAt: now, lastLoginAt: now, downloadsCount: 0
+          };
+          return createOwnProfile(sess, profile).catch(function(){})
+            .then(function(){ return profile; });
         }
+        return patchOwnProfile(sess,
+          {lastLoginAt: {stringValue: now}}, ['lastLoginAt'])
+          .catch(function(){})
+          .then(function(){
+            profile.lastLoginAt = now;
+            return profile;
+          });
+      }).then(function(profile){
+        sess.name = profile.name || sess.name || email.split('@')[0];
+        sess.downloadsCount = profile.downloadsCount || 0;
         setAuthBusy(loginForm, false);
-        formError('loginError', 'Is email/username par account nahi mila. Pehle Sign Up se account banao.');
-        return;
-      }
-      return verifyUserPassword(user, pass).then(function(ok){
-        if(!ok){
-          setAuthBusy(loginForm, false);
-          formError('loginError', 'Password ghalat hai. Dobara sahi password likho.');
-          return;
-        }
-        user.lastLoginAt = new Date().toISOString();
-        return mutateOnlineUsers(function(fresh){
-          fresh.forEach(function(u){
-            if(u.email === user.email) u.lastLoginAt = user.lastLoginAt;
-          });
-          return {list:fresh};
-        }).then(function(){
-          setAuthBusy(loginForm, false);
-          finishLogin(user, false);
-        }).catch(function(){
-          setAuthBusy(loginForm, false);
-          finishLogin(user, false);
-        });
+        finishLogin(sess);
+      }).catch(function(){
+        /* Firebase login ho gaya hai lekin profile load nahi hua */
+        sess.name = sess.name || email.split('@')[0];
+        setAuthBusy(loginForm, false);
+        finishLogin(sess, 'Khush amdeed, <b>' + escapeHtml(sess.name)
+          + '</b>! Login ho gaya. Profile load mein masla aya hai — thodi dair baad dobara Login kar lena.');
       });
-    }).catch(offlineLogin);
+    }).catch(function(err){
+      setAuthBusy(loginForm, false);
+      formError('loginError', authErrorMessage(err, 'login'));
+    });
   });
 
   /* ---------- my downloads ---------- */
@@ -2772,27 +2759,27 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
   function recordDownload(name, url){
     var user = currentUser();
     if(!user) return false;
-    var users = getUsers();
-    for(var i=0;i<users.length;i++){
-      if(users[i].email === user.email){
-        var list = users[i].downloads || [];
-        list = list.filter(function(d){ return d.url !== url; });
-        list.unshift({name:name, url:url, date:new Date().toISOString()});
-        users[i].downloads = list.slice(0, 50);
-        users[i].downloadsCount = (users[i].downloadsCount || 0) + 1;
-        saveUsers(users);
-        /* Admin Panel mein downloads count online bhi barha do */
-        var email = user.email;
-        mutateOnlineUsers(function(fresh){
-          fresh.forEach(function(u){
-            if(u.email === email) u.downloadsCount = (u.downloadsCount || 0) + 1;
+    var list = getMyDownloads(user.uid).filter(function(d){ return d.url !== url; });
+    list.unshift({name:name, url:url, date:new Date().toISOString()});
+    saveMyDownloads(user.uid, list.slice(0, 50));
+    /* apne profile mein downloads count barha do (Bearer token) */
+    var sess = storedSession();
+    if(sess){
+      getOwnProfile(sess).then(function(profile){
+        if(!profile) return null;
+        var next = (profile.downloadsCount || 0) + 1;
+        return patchOwnProfile(sess,
+          {downloadsCount: {integerValue: String(next)}}, ['downloadsCount'])
+          .then(function(){
+            var cur = storedSession();
+            if(cur && cur.uid === sess.uid){
+              cur.downloadsCount = next;
+              saveSession(cur);
+            }
           });
-          return {list:fresh};
-        }).catch(function(){ /* offline: count is browser mein save hai */ });
-        return true;
-      }
+      }).catch(function(){ /* offline: My Downloads list save hai */ });
     }
-    return false;
+    return true;
   }
 
   document.addEventListener('click', function(e){
@@ -2820,7 +2807,8 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
   });
 
   refreshAuthUI();
-  refreshRegisteredCount().then(syncPendingUsers);
+  refreshRegisteredCount();
+  restoreFirebaseSession();
 
   /* ---------- sliders (auto-change, arrows, dots, swipe) ---------- */
   function initSlider(sliderId, trackId, prevId, nextId, dotsId, delay, dotLabel){
@@ -2923,6 +2911,7 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
      '1' wali session ab qabool nahi — dobara token verify hoga. */
   var ADMIN_SESSION_VALUE = 'v2-owner-token-verified';
   var adminTokenVerified = false;
+  var adminFirebaseSession = null; /* sirf memory, save nahi hota */
   var verifiedAdminToken = '';
   var sessionGhToken = '';
   /* Purana browser-mein-save token hata do — ab token sirf
@@ -3036,6 +3025,8 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
   }
   function resetAdminVerification(){
     adminTokenVerified = false;
+    adminFirebaseSession = null;
+    adminWebsiteUsers = [];
     verifiedAdminToken = '';
     sessionGhToken = '';
     secRecoveryAttempts = 0;
@@ -3545,9 +3536,11 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
   });
 
 /* ---------- Website Users (sirf Admin) ----------
-     Online registered users ki list: naam, email, signup date,
-     last login, downloads. Search, refresh, delete, CSV export.
-     Password/hash kabhi show ya export nahi hota. */
+     Users list sirf Admin Firebase login ke baad aati hai
+     (website_profiles collection, Bearer token). Firestore rules
+     sirf us uid ko list parhne dete hain jo ucs/website_admin
+     mein set hai. Search, refresh, delete profile, CSV export.
+     Password kabhi show ya export nahi hota. */
   var adminWebsiteUsers = [];
   var wuLoaded = false;
 
@@ -3557,6 +3550,11 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
     if(isNaN(d.getTime())) return '—';
     return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})
       + ', ' + d.toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit'});
+  }
+  function setWuAdminUI(){
+    var loggedIn = !!adminFirebaseSession;
+    document.getElementById('wuAdminLoginForm').hidden = loggedIn;
+    document.getElementById('wuDataWrap').hidden = !loggedIn;
   }
   function renderWebsiteUsers(){
     var listEl = document.getElementById('wuList');
@@ -3587,42 +3585,85 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
         + ' · Last login: ' + escapeHtml(formatDateTime(u.lastLoginAt))
         + ' · Downloads: ' + (u.downloadsCount || 0) + '</span></div>'
         + '<button type="button" class="admin-btn small danger" data-wu-delete="'
-        + escapeHtml(u.email) + '">Delete</button>'
+        + escapeHtml(u.uid) + '" data-wu-email="' + escapeHtml(u.email)
+        + '">Delete</button>'
         + '</div>';
     }).join('');
   }
   function loadWebsiteUsers(){
     if(!adminLoggedIn()) return;
+    setWuAdminUI();
     var note = document.getElementById('wuSyncNote');
-    note.textContent = 'Online list load ho rahi hai…';
-    fetchOnlineUsers().then(function(list){
-      adminWebsiteUsers = list;
-      wuLoaded = true;
-      renderWebsiteUsers();
-      note.textContent = 'Online list sync hai — aakhri refresh: '
-        + formatDateTime(new Date().toISOString())
-        + '. Admin kahin se bhi login kar ke yeh list dekh sakta hai.';
-      document.getElementById('wuStatus').className = 'admin-status';
-    }).catch(function(){
-      var cached = cachedOnlineUsers();
-      if(cached){
-        adminWebsiteUsers = cached;
+    if(!adminFirebaseSession){
+      note.textContent = 'Admin Firebase login ke baad users list load hogi.';
+      return;
+    }
+    note.textContent = 'Users list load ho rahi hai…';
+    firestoreRequest('/website_profiles?pageSize=200', adminFirebaseSession)
+      .then(function(data){
+        adminWebsiteUsers = (data.documents || [])
+          .map(decodeProfile).filter(Boolean);
         wuLoaded = true;
         renderWebsiteUsers();
-        note.textContent = 'Internet nahi hai — is browser mein save purani list show ho rahi hai. Internet on kar ke Refresh dabao.';
-      } else {
-        note.textContent = 'Internet nahi hai, online list load nahi hui.';
-        adminStatus('wuStatus', 'Internet check kar ke <b>Refresh</b> dabao — registered users online list se aate hain.', 'err');
-      }
-    });
+        refreshRegisteredCount();
+        note.textContent = 'Users list sync hai — aakhri refresh: '
+          + formatDateTime(new Date().toISOString())
+          + '. Yeh list sirf Admin ko dikhti hai.';
+        document.getElementById('wuStatus').className = 'admin-status';
+      }).catch(function(err){
+        if(err && (err.status === 403 || err.code === 'PERMISSION_DENIED')){
+          note.textContent = 'Users list abhi nahi khuli — Admin uid step baqi hai.';
+          adminStatus('wuStatus', '<b>Admin uid step baqi hai:</b> Firestore rules mein is Admin account ki uid <b>ucs/website_admin</b> mein set karni hai, tab hi users list khulegi. Firebase login ho gaya hai, lekin list ki ijazat abhi nahi mili.', 'err');
+          return;
+        }
+        if(err && err.status === 401){
+          adminFirebaseSession = null;
+          setWuAdminUI();
+          note.textContent = 'Admin Firebase login khatam ho gaya hai — dobara login karo.';
+          adminStatus('wuStatus', 'Admin Firebase login khatam ho gaya hai. Dobara login kar ke users list kholo.', 'err');
+          return;
+        }
+        note.textContent = 'Users list load nahi hui.';
+        adminStatus('wuStatus', 'Internet check kar ke <b>Refresh</b> dabao — registered users Firebase se aate hain.', 'err');
+      });
   }
+  document.getElementById('wuAdminLoginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!adminLoggedIn()) return;
+    var email = document.getElementById('wuAdminEmail').value.trim().toLowerCase();
+    var pass = document.getElementById('wuAdminPass').value;
+    if(!validEmail(email)){
+      adminStatus('wuStatus', 'Admin Firebase email sahi likho.', 'err');
+      return;
+    }
+    if(!pass){
+      adminStatus('wuStatus', 'Admin Firebase password likho.', 'err');
+      return;
+    }
+    var btn = document.getElementById('wuAdminLoginBtn');
+    btn.disabled = true;
+    btn.textContent = 'Login ho raha hai…';
+    authRequest('signInWithPassword', email, pass).then(function(sess){
+      adminFirebaseSession = sess;
+      e.target.reset();
+      btn.disabled = false;
+      btn.textContent = 'Users list kholo';
+      setWuAdminUI();
+      loadWebsiteUsers();
+    }).catch(function(err){
+      btn.disabled = false;
+      btn.textContent = 'Users list kholo';
+      adminStatus('wuStatus', escapeHtml(authErrorMessage(err, 'admin')), 'err');
+    });
+  });
   document.getElementById('wuRefreshBtn').addEventListener('click', loadWebsiteUsers);
   document.getElementById('wuSearch').addEventListener('input', renderWebsiteUsers);
   document.getElementById('wuList').addEventListener('click', function(e){
-    if(!adminLoggedIn()) return;
+    if(!adminLoggedIn() || !adminFirebaseSession) return;
     var btn = e.target.closest ? e.target.closest('[data-wu-delete]') : null;
     if(!btn) return;
-    var email = btn.dataset.wuDelete;
+    var uid = btn.dataset.wuDelete;
+    var email = btn.dataset.wuEmail || '';
     if(!btn.classList.contains('armed')){
       btn.classList.add('armed');
       btn.textContent = 'Pakka delete?';
@@ -3634,26 +3675,31 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(5,8,14,.9))}
     }
     btn.disabled = true;
     btn.textContent = 'Delete ho raha hai…';
-    mutateOnlineUsers(function(list){
-      return {list: list.filter(function(u){ return u.email !== email; })};
-    }).then(function(result){
-      adminWebsiteUsers = result.list;
+    firestoreRequest('/website_profiles/' + encodeURIComponent(uid),
+      adminFirebaseSession, {method: 'DELETE'}).then(function(){
+      adminWebsiteUsers = adminWebsiteUsers.filter(function(u){
+        return u.uid !== uid;
+      });
       renderWebsiteUsers();
-      /* agar wohi user is browser mein login tha to logout kar do */
-      if(lsGet(LS_SESSION, null) === email){
-        lsRemove(LS_SESSION);
+      var cur = storedSession();
+      if(cur && cur.uid === uid){
+        clearFirebaseSession();
         refreshAuthUI();
       }
-      adminStatus('wuStatus', '<b>' + escapeHtml(email) + '</b> delete ho gaya. Ab woh login nahi kar sakega.', 'ok');
-      showToast('Website user delete ho gaya.');
-    }).catch(function(){
+      adminStatus('wuStatus', '<b>' + escapeHtml(email) + '</b> ka profile delete ho gaya. Us ka login account band karna ho to Firebase console se bhi band karein.', 'ok');
+      showToast('Website user profile delete ho gaya.');
+    }).catch(function(err){
       btn.disabled = false;
       btn.textContent = 'Delete';
-      adminStatus('wuStatus', 'Internet nahi hai — user delete nahi hua. Internet on kar ke dobara try karo.', 'err');
+      if(err && (err.status === 403 || err.code === 'PERMISSION_DENIED')){
+        adminStatus('wuStatus', '<b>Admin uid step baqi hai:</b> profile delete ki ijazat abhi nahi mili. Firestore rules mein Admin uid <b>ucs/website_admin</b> mein set karein.', 'err');
+      } else {
+        adminStatus('wuStatus', 'Internet nahi hai — profile delete nahi hua. Internet on kar ke dobara try karo.', 'err');
+      }
     });
   });
   document.getElementById('wuCsvBtn').addEventListener('click', function(){
-    if(!adminLoggedIn()) return;
+    if(!adminLoggedIn() || !adminFirebaseSession) return;
     if(!adminWebsiteUsers.length){
       adminStatus('wuStatus', 'Abhi koi registered user nahi hai — CSV khaali hogi. Pehle Refresh dabao.', 'info');
       return;
